@@ -26,14 +26,17 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .btn.g{background:none;color:var(--ink);border:1px solid var(--ln)}
 .btn.w{width:100%;margin-top:14px}
 .lnk{color:var(--ac);font-weight:600;padding:4px 0}
-.ov{position:fixed;inset:0;background:rgba(5,12,9,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.ov{position:fixed;inset:calc(64px + env(safe-area-inset-top)) 0 0;background:rgba(5,12,9,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 .ov.on{opacity:1;pointer-events:auto}
-.dr{position:fixed;top:0;bottom:0;left:0;width:min(84vw,320px);background:var(--sf);z-index:31;transform:translateX(-100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:calc(20px + env(safe-area-inset-top)) 16px 24px;display:flex;flex-direction:column;gap:4px;overflow:auto}
-.dr.on{transform:none}
+.dr{position:fixed;top:calc(64px + env(safe-area-inset-top));left:0;right:0;z-index:31;background:var(--sf);border-bottom:1px solid var(--ln);box-shadow:var(--sh);padding:8px 12px 12px;display:flex;flex-direction:column;gap:2px;max-height:calc(100svh - 64px - env(safe-area-inset-top));overflow:auto;transform:translateY(-10px);opacity:0;visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility .25s}
+.dr.on{transform:none;opacity:1;visibility:visible}
 .dr button{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:12px;font-weight:500}
 .dr button:hover{background:var(--bg)}
-.dr .x{width:44px;padding:8px;font-size:22px;text-align:center;align-self:flex-end}
-.dr .sp{flex:1}
+.dr .ex{color:#C0443A}
+.uh{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.av{flex:none;width:54px;height:54px;border-radius:50%;background:var(--ac);color:var(--ai);display:grid;place-content:center;font:600 26px 'Cormorant Garamond',Georgia,serif}
+.shk{animation:shk .25s}
+@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .md{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(5,12,9,.55)}
 .md.on{display:flex}
 .card{background:var(--sf);width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
@@ -78,27 +81,17 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mu);font-size:14px}
 <body>
 
 <header class="bar">
-  <button class="ib" onclick="menu(true)" aria-label="Меню"><i></i><i></i><i></i></button>
-  <span class="logo">Масажен салон</span>
+  <button class="ib" onclick="menu(!$('#dr').classList.contains('on'))" aria-label="Меню"><i></i><i></i><i></i></button>
   <button class="btn" onclick="book()">Запази час</button>
 </header>
 
 <div class="ov" id="ov" onclick="menu(false)"></div>
-<nav class="dr" id="dr">
-  <button class="x" onclick="menu(false)" aria-label="Затвори">&times;</button>
-  <div id="dA"></div>
-  <button onclick="go('packages')">Избери своя масаж</button>
-  <button onclick="go('about')">За нас</button>
-  <button onclick="go('contacts')">Контакти</button>
-  <div class="sp"></div>
-  <button onclick="theme()">Светла / тъмна тема</button>
-</nav>
+<nav class="dr" id="dr"></nav>
 
 <main>
   <section class="hero">
-    <h1>Времето е ваше.</h1>
-    <p class="mu">Масажи, които връщат тялото към баланс. Изберете масаж, дата и час — останалото е наша грижа.</p>
-    <div class="cta"><button class="btn" onclick="book()">Запази час</button><button class="btn g" onclick="go('packages')">Виж масажите</button></div>
+    <h1 id="h1">Времето е ваше.</h1>
+    <p class="mu" id="hp">Масажи, които връщат тялото към баланс. Изберете масаж, дата и час — останалото е наша грижа.</p>
   </section>
 
   <section id="packages">
@@ -125,8 +118,8 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mu);font-size:14px}
   <p class="mu" id="hint"></p>
   <form id="fA" onsubmit="return sub(event)">
     <div id="fN" hidden><label for="aN">Име</label><input id="aN" autocomplete="name"></div>
-    <label for="aE">Имейл</label><input id="aE" type="email" required autocomplete="email">
-    <label for="aP">Парола</label><input id="aP" type="password" required minlength="4" autocomplete="current-password">
+    <label for="aE">Имейл</label><input id="aE" type="text" inputmode="email" required autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" data-f="e">
+    <label for="aP">Парола</label><input id="aP" type="password" required minlength="4" autocomplete="current-password" data-f="p">
     <div class="err" id="aerr"></div>
     <button class="btn w" id="aB">Вход</button>
   </form>
@@ -146,8 +139,31 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mu);font-size:14px}
 </div></div>
 
 <div class="md" id="mM"><div class="card">
-  <h2 style="font-size:34px;margin-bottom:12px">Моите часове</h2>
-  <div id="mL"></div>
+  <div class="uh"><div class="av" id="pA">?</div><div><b id="pNm" style="font-size:18px"></b><div class="mu" id="pEm"></div><div class="mu" id="pS"></div></div></div>
+  <button class="btn w" style="margin-top:0" onclick="hd('mM');book()">Запази масаж</button>
+  <div class="tabs" style="margin:16px 0 4px"><button id="tpH" class="on" onclick="ptab('H')">История</button><button id="tpD" onclick="ptab('D')">Данни</button><button id="tpP" onclick="ptab('P')">Парола</button></div>
+  <div id="pH"><div id="mL"></div></div>
+  <div id="pD" hidden>
+    <form onsubmit="return upd(event)">
+      <label for="uN">Име</label><input id="uN" required minlength="2">
+      <label for="uT">Телефон за връзка</label><input id="uT" type="tel" placeholder="0888 123 456" autocomplete="tel">
+      <div class="err"></div>
+      <button class="btn w">Запази данните</button>
+    </form>
+    <button class="btn g w" onclick="theme()">Смени темата (светла / тъмна)</button>
+    <form onsubmit="return dela(event)" style="margin-top:22px">
+      <label for="dP">Изтриване на профила: въведете паролата си</label><input id="dP" type="password" required autocomplete="current-password" data-f="p">
+      <div class="err" id="dE"></div>
+      <button class="btn g w" style="color:#C0443A">Изтрий профила</button>
+    </form>
+  </div>
+  <form id="pP" hidden onsubmit="return pwd(event)">
+    <label for="wO">Текуща парола</label><input id="wO" type="password" required autocomplete="current-password" data-f="p">
+    <label for="wN">Нова парола</label><input id="wN" type="password" required minlength="4" autocomplete="new-password" data-f="p">
+    <label for="wR">Повтори новата парола</label><input id="wR" type="password" required autocomplete="new-password" data-f="p">
+    <div class="err"></div>
+    <button class="btn w">Смени паролата</button>
+  </form>
 </div></div>
 
 <div id="toast" role="status"></div>
@@ -175,10 +191,11 @@ document.querySelectorAll('.md').forEach(m=>m.onclick=e=>{if(e.target===m)m.clas
 addEventListener('keydown',e=>{if(e.key=='Escape'){menu(false);document.querySelectorAll('.md.on').forEach(m=>m.classList.remove('on'))}});
 
 function authUI(){
-  $('#dA').innerHTML=me?`<button onclick="my()">Моите часове</button>`:`<button onclick="auth()">Вход и регистрация</button>`;
-  if(me)$('#dA').innerHTML+=`<button onclick="out()">Изход (${esc(me.name)})</button>`;
+  $('#dr').innerHTML=(me?`<button onclick="prof()">Профил</button>`:`<button onclick="auth()">Вход и регистрация</button>`)
+   +`<button onclick="go('packages')">Избери своя масаж</button><button onclick="go('about')">За нас</button><button onclick="go('contacts')">Контакти</button>`
+   +(me?`<button class="ex" onclick="out()">Изход</button>`:'');
 }
-function out(){me=null;localStorage.removeItem('me');authUI();menu(false)}
+function out(){me=null;PF=null;localStorage.removeItem('me');authUI();menu(false);hd('mM')}
 function bad(x){if(/влезте отново/.test(x.message)){out();auth('Сесията е изтекла — влезте отново.');return true}return false}
 
 function tab(m){mode=m;$('#tL').classList.toggle('on',m=='L');$('#tR').classList.toggle('on',m=='R');$('#fN').hidden=m=='L';$('#aN').required=m=='R';$('#aB').textContent=m=='L'?'Вход':'Създай профил';$('#aP').autocomplete=m=='L'?'current-password':'new-password';$('#aerr').textContent=''}
@@ -186,20 +203,21 @@ function auth(h=''){menu(false);tab('L');$('#hint').textContent=h;sh('mA')}
 async function sub(e){
   e.preventDefault();const b=$('#aB');b.disabled=true;$('#aerr').textContent='';
   try{
+    if(!EM.test($('#aE').value))throw new Error('Въведете валиден имейл — само малки английски букви.');
     const r=mode=='L'?await rpc('app_login',{p_email:$('#aE').value,p_pass:$('#aP').value})
                      :await rpc('app_register',{p_name:$('#aN').value,p_email:$('#aE').value,p_pass:$('#aP').value});
-    me=r;localStorage.me=JSON.stringify(r);hd('mA');authUI();$('#fA').reset();toast('Добре дошли, '+r.name);
+    me=r;localStorage.me=JSON.stringify(r);hd('mA');authUI();$('#fA').reset();toast('Добре дошли, '+r.name);loadPF();
     if(pend){pend=false;book(sel)}
   }catch(x){$('#aerr').textContent=x.message}
   b.disabled=false;return false;
 }
 
 function render(){
-  document.title=S.name||'Масажен салон';$('.logo').textContent=S.name||'';$('#fn').textContent=S.name||'';
+  document.title=S.name||'Масажен салон';if(S.hero_title)$('#h1').textContent=S.hero_title;if(S.hero_text)$('#hp').textContent=S.hero_text;$('#fn').textContent=S.name||'';
   $('#pk').innerHTML=P.length?P.map(p=>`<div class="pk"><h3>${esc(p.name)}</h3><p class="mu">${esc(p.description)}</p><div class="meta"><span class="mu">${p.duration} мин</span><b>${(+p.price).toFixed(2)} €</b></div><button class="btn" onclick="book('${p.id}')">Запази час</button></div>`).join(''):'<p class="mu">Скоро ще добавим масажи.</p>';
   $('#ab').textContent=S.about||'';
   $('#hrs').innerHTML=DAYS.map((d,i)=>{const h=S.hours&&S.hours[i+1];return `<div><span>${d}</span><b>${h?h[0]+' – '+h[1]:'Почивен ден'}</b></div>`}).join('');
-  $('#ct').innerHTML=[['Телефон',S.phone,S.phone&&'tel:'+S.phone.replace(/\s/g,'')],['Имейл',S.email,S.email&&'mailto:'+S.email],['Адрес',S.address]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span>${x[2]?`<a href="${esc(x[2])}">${esc(x[1])}</a>`:`<b>${esc(x[1])}</b>`}</div>`).join('');
+  $('#ct').innerHTML=[['Телефон',S.phone,S.phone&&'tel:'+S.phone.replace(/\s/g,'')],['Имейл',S.email,S.email&&'mailto:'+S.email],['Адрес',S.address],['Facebook',S.facebook,S.facebook],['Instagram',S.instagram,S.instagram]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span>${x[2]?`<a href="${esc(x[2])}">${esc(x[1])}</a>`:`<b>${esc(x[1])}</b>`}</div>`).join('');
 }
 
 function book(id){
@@ -212,6 +230,7 @@ function book(id){
   const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),n=new Date();
   $('#bD').min=iso(n);$('#bD').max=iso(new Date(n.getTime()+90*864e5));$('#bD').value='';
   tm=null;$('#bS').innerHTML='<p class="mu" style="grid-column:1/-1">Изберете дата</p>';$('#berr').textContent='';
+  if(PF&&PF.phone&&!$('#bT').value)$('#bT').value=PF.phone;
   sh('mB');
 }
 async function sl(){
@@ -229,7 +248,7 @@ async function send(e){
   const b=$('#bB');b.disabled=true;
   try{
     await rpc('app_book',{p_token:me.token,p_pkg:$('#bP').value,p_day:$('#bD').value,p_min:tm,p_phone:$('#bT').value,p_note:$('#bN').value});
-    hd('mB');$('#bN').value='';toast('Часът е запазен. Очаквайте потвърждение.');my();
+    hd('mB');$('#bN').value='';toast('Часът е запазен. Очаквайте потвърждение.');prof();
   }catch(x){if(!bad(x)){$('#berr').textContent=x.message;sl()}}
   b.disabled=false;return false;
 }
@@ -246,7 +265,34 @@ async function cx(id){
   try{await rpc('app_cancel',{p_token:me.token,p_id:id});toast('Часът е отказан');my()}catch(x){if(!bad(x))toast(x.message)}
 }
 
-authUI();
+let PF=null;
+const EM=/^[a-z0-9._+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/,RX={e:[/[^a-z0-9@._+-]/g,'Имейлът може да съдържа само малки английски букви, цифри и . _ - + @, без интервали.'],p:[/[^!-~]/g,'Паролата може да съдържа само английски букви, цифри и символи, без интервали.']};
+addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.f;if(!k)return;const v=t.value,n=v.replace(RX[k][0],'');if(n===v)return;const c=t.selectionStart,q=v.slice(0,c).replace(RX[k][0],'').length;t.value=n;t.setSelectionRange(q,q);const er=t.form&&t.form.querySelector('.err');if(er)er.textContent=RX[k][1];t.classList.remove('shk');void t.offsetWidth;t.classList.add('shk')});
+async function loadPF(){try{PF=await rpc('app_profile',{p_token:me.token})}catch(x){bad(x)}}
+function fillPF(){if(!PF)return;$('#pA').textContent=PF.name.trim().charAt(0).toUpperCase();$('#pNm').textContent=PF.name;$('#pEm').textContent=PF.email;$('#pS').textContent=PF.total+' запазени, '+PF.done+' завършени';$('#uN').value=PF.name;$('#uT').value=PF.phone||''}
+function ptab(t){['H','D','P'].forEach(k=>{$('#tp'+k).classList.toggle('on',k==t);$('#p'+k).hidden=k!=t})}
+async function prof(t='H'){menu(false);ptab(t);my();await loadPF();fillPF()}
+async function upd(e){
+  e.preventDefault();const er=$('#pD .err');er.textContent='';
+  try{await rpc('app_update',{p_token:me.token,p_name:$('#uN').value,p_phone:$('#uT').value});me.name=$('#uN').value.trim();localStorage.me=JSON.stringify(me);await loadPF();fillPF();toast('Данните са запазени')}
+  catch(x){if(!bad(x))er.textContent=x.message}
+  return false;
+}
+async function pwd(e){
+  e.preventDefault();const er=$('#pP .err');er.textContent='';
+  if($('#wN').value!==$('#wR').value){er.textContent='Новите пароли не съвпадат.';return false}
+  try{await rpc('app_pass',{p_token:me.token,p_old:$('#wO').value,p_new:$('#wN').value});$('#pP').reset();toast('Паролата е сменена')}
+  catch(x){if(!bad(x))er.textContent=x.message}
+  return false;
+}
+async function dela(e){
+  e.preventDefault();$('#dE').textContent='';
+  if(!confirm('Профилът ще бъде изтрит завинаги, а предстоящите часове — отказани. Да продължим ли?'))return false;
+  try{await rpc('app_delete',{p_token:me.token,p_pass:$('#dP').value});out();toast('Профилът е изтрит')}
+  catch(x){if(!bad(x))$('#dE').textContent=x.message}
+  return false;
+}
+authUI();if(me)loadPF();
 rpc('app_public').then(d=>{S=d.s||{};P=d.p||[];render()}).catch(e=>toast('Грешка при зареждане: '+e.message));
 </script>
 </body>
