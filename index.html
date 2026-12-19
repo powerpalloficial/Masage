@@ -76,6 +76,14 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mu);font-size:14px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.hi{display:block;width:100%;height:auto}
+.ct{background:#1F4A3C;color:#EAF3EE}.ct .mu,.ct .rw span{color:#A9C7BB}.ct .rw a{color:#fff}.ct .rw>div{border-color:rgba(255,255,255,.2)}.ct h3{font-size:28px;margin:36px 0 8px}
+.pg{position:fixed;inset:calc(64px + env(safe-area-inset-top)) 0 0;z-index:25;background:var(--bg);overflow:auto;display:none}.pg.on{display:block}
+.pw{max-width:560px;margin:auto;padding:20px 20px 60px}
+.av.big{width:88px;height:88px;margin:0;font-size:40px;overflow:hidden;cursor:pointer}.av img{width:100%;height:100%;object-fit:cover}
+.bx{display:block;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:20px;margin-top:16px}.bx h3{font-size:26px;margin-bottom:6px}
+.stars{display:flex;gap:6px}.stars button{font-size:34px;line-height:1;color:var(--ln)}.stars .on{color:#E0A526}
+.rv{padding:16px 0;border-bottom:1px solid var(--ln)}.rh{display:flex;justify-content:space-between;gap:12px}.sr{color:#E0A526;letter-spacing:2px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -89,28 +97,20 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mu);font-size:14px}
 <nav class="dr" id="dr"></nav>
 
 <main>
-  <section class="hero">
-    <h1 id="h1">Времето е ваше.</h1>
-    <p class="mu" id="hp">Масажи, които връщат тялото към баланс. Изберете масаж, дата и час — останалото е наша грижа.</p>
-  </section>
+  <img class="hi" id="hi" alt="" hidden>
 
   <section id="packages">
     <h2>Избери своя масаж</h2>
     <div class="grid" id="pk"><p class="mu">Зареждане…</p></div>
   </section>
 
-  <section id="about">
-    <div class="two">
-      <div><h2>За нас</h2><p class="mu" id="ab"></p></div>
-      <div><h3 style="font-size:28px;margin-bottom:8px">Работно време</h3><div class="rw" id="hrs"></div></div>
-    </div>
-  </section>
-
-  <section id="contacts">
-    <h2>Контакти</h2>
-    <div class="rw" id="ct"></div>
-  </section>
 </main>
+<div class="ct"><section id="contacts">
+  <h2>Контакти</h2>
+  <div class="rw" id="ct"></div>
+  <h3>Работно време</h3>
+  <div class="rw" id="hrs"></div>
+</section></div>
 <footer>&copy; <span id="fn"></span></footer>
 
 <div class="md" id="mA"><div class="card">
@@ -138,32 +138,39 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mu);font-size:14px}
   </form>
 </div></div>
 
-<div class="md" id="mM"><div class="card">
-  <div class="uh"><div class="av" id="pA">?</div><div><b id="pNm" style="font-size:18px"></b><div class="mu" id="pEm"></div><div class="mu" id="pS"></div></div></div>
-  <button class="btn w" style="margin-top:0" onclick="hd('mM');book()">Запази масаж</button>
-  <div class="tabs" style="margin:16px 0 4px"><button id="tpH" class="on" onclick="ptab('H')">История</button><button id="tpD" onclick="ptab('D')">Данни</button><button id="tpP" onclick="ptab('P')">Парола</button></div>
-  <div id="pH"><div id="mL"></div></div>
-  <div id="pD" hidden>
-    <form onsubmit="return upd(event)">
-      <label for="uN">Име</label><input id="uN" required minlength="2">
-      <label for="uT">Телефон за връзка</label><input id="uT" type="tel" placeholder="0888 123 456" autocomplete="tel">
-      <div class="err"></div>
-      <button class="btn w">Запази данните</button>
+<div class="pg" id="mM"><div class="pw">
+  <button class="lnk" onclick="hd('mM')">‹ Назад</button>
+  <div class="uh" style="margin-top:12px"><label class="av big" id="pA" for="pF" title="Добави снимка">?</label><input type="file" id="pF" accept="image/*" hidden onchange="avt(this)"><div><b id="pNm" style="font-size:22px"></b><div class="mu" id="pEm"></div></div></div>
+  <button class="btn w" style="margin-top:0" onclick="hd('mM');book()">Запази час</button>
+  <button class="btn g w" onclick="tg('mL')">Запазени часове</button>
+  <div id="mL" hidden></div>
+  <div class="bx"><h3>Остави отзив</h3>
+    <form id="rF" hidden onsubmit="return rev(event)">
+      <div class="stars" id="stR"><button type="button" onclick="star(1)" aria-label="1 звезда">★</button><button type="button" onclick="star(2)" aria-label="2 звезди">★</button><button type="button" onclick="star(3)" aria-label="3 звезди">★</button><button type="button" onclick="star(4)" aria-label="4 звезди">★</button><button type="button" onclick="star(5)" aria-label="5 звезди">★</button></div>
+      <label for="rC">Коментар</label><textarea id="rC" rows="3"></textarea>
+      <div class="err" id="rE"></div>
+      <button class="btn w">Изпрати отзива</button>
     </form>
-    <button class="btn g w" onclick="theme()">Смени темата (светла / тъмна)</button>
-    <form onsubmit="return dela(event)" style="margin-top:22px">
-      <label for="dP">Изтриване на профила: въведете паролата си</label><input id="dP" type="password" required autocomplete="current-password" data-f="p">
-      <div class="err" id="dE"></div>
-      <button class="btn g w" style="color:#C0443A">Изтрий профила</button>
-    </form>
+    <p class="mu" id="rN">Отзив можете да оставите след преминал масаж.</p>
   </div>
-  <form id="pP" hidden onsubmit="return pwd(event)">
+  <form class="bx" id="pP" onsubmit="return pwd(event)"><h3>Промяна на паролата</h3>
     <label for="wO">Текуща парола</label><input id="wO" type="password" required autocomplete="current-password" data-f="p">
     <label for="wN">Нова парола</label><input id="wN" type="password" required minlength="4" autocomplete="new-password" data-f="p">
     <label for="wR">Повтори новата парола</label><input id="wR" type="password" required autocomplete="new-password" data-f="p">
     <div class="err"></div>
     <button class="btn w">Смени паролата</button>
   </form>
+  <form class="bx" onsubmit="return dela(event)"><h3>Изтриване на профила</h3>
+    <label for="dP">Въведете паролата си</label><input id="dP" type="password" required autocomplete="current-password" data-f="p">
+    <div class="err" id="dE"></div>
+    <button class="btn g w" style="color:#C0443A">Изтрий профила</button>
+  </form>
+</div></div>
+
+<div class="pg" id="vR"><div class="pw">
+  <button class="lnk" onclick="hd('vR')">‹ Назад</button>
+  <h2 style="margin:8px 0 16px">Отзиви</h2>
+  <div id="rl"></div>
 </div></div>
 
 <div id="toast" role="status"></div>
@@ -184,7 +191,7 @@ let S={},P=[],me=JSON.parse(localStorage.me||'null'),sel=null,pend=false,tm=null
 const sh=id=>$('#'+id).classList.add('on'),hd=id=>$('#'+id).classList.remove('on');
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
 const menu=o=>{$('#dr').classList.toggle('on',o);$('#ov').classList.toggle('on',o)};
-const go=id=>{menu(false);document.getElementById(id).scrollIntoView({behavior:'smooth'})};
+const pgs=()=>document.querySelectorAll('.pg.on').forEach(x=>x.classList.remove('on')),go=id=>{menu(false);pgs();document.getElementById(id).scrollIntoView({behavior:'smooth'})};
 const rt=document.documentElement;
 const theme=()=>{rt.dataset.t=rt.dataset.t=='dark'?'light':'dark';localStorage.t=rt.dataset.t};
 document.querySelectorAll('.md').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove('on')});
@@ -192,7 +199,7 @@ addEventListener('keydown',e=>{if(e.key=='Escape'){menu(false);document.querySel
 
 function authUI(){
   $('#dr').innerHTML=(me?`<button onclick="prof()">Профил</button>`:`<button onclick="auth()">Вход и регистрация</button>`)
-   +`<button onclick="go('packages')">Избери своя масаж</button><button onclick="go('about')">За нас</button><button onclick="go('contacts')">Контакти</button>`
+   +`<button onclick="go('packages')">Избери своя масаж</button><button onclick="go('contacts')">Контакти</button><button onclick="revs()">Отзиви</button><button onclick="theme()">Светла / тъмна тема</button>`
    +(me?`<button class="ex" onclick="out()">Изход</button>`:'');
 }
 function out(){me=null;PF=null;localStorage.removeItem('me');authUI();menu(false);hd('mM')}
@@ -213,11 +220,10 @@ async function sub(e){
 }
 
 function render(){
-  document.title=S.name||'Масажен салон';if(S.hero_title)$('#h1').textContent=S.hero_title;if(S.hero_text)$('#hp').textContent=S.hero_text;$('#fn').textContent=S.name||'';
+  document.title=S.name||'Масажен салон';$('#fn').textContent=S.name||'';
   $('#pk').innerHTML=P.length?P.map(p=>`<div class="pk"><h3>${esc(p.name)}</h3><p class="mu">${esc(p.description)}</p><div class="meta"><span class="mu">${p.duration} мин</span><b>${(+p.price).toFixed(2)} €</b></div><button class="btn" onclick="book('${p.id}')">Запази час</button></div>`).join(''):'<p class="mu">Скоро ще добавим масажи.</p>';
-  $('#ab').textContent=S.about||'';
   $('#hrs').innerHTML=DAYS.map((d,i)=>{const h=S.hours&&S.hours[i+1];return `<div><span>${d}</span><b>${h?h[0]+' – '+h[1]:'Почивен ден'}</b></div>`}).join('');
-  $('#ct').innerHTML=[['Телефон',S.phone,S.phone&&'tel:'+S.phone.replace(/\s/g,'')],['Имейл',S.email,S.email&&'mailto:'+S.email],['Адрес',S.address],['Facebook',S.facebook,S.facebook],['Instagram',S.instagram,S.instagram]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span>${x[2]?`<a href="${esc(x[2])}">${esc(x[1])}</a>`:`<b>${esc(x[1])}</b>`}</div>`).join('');
+  $('#ct').innerHTML=[['Адрес',S.address],['Телефон',S.phone,S.phone&&'tel:'+S.phone.replace(/\s/g,'')],['Имейл',S.email,S.email&&'mailto:'+S.email],['Facebook',S.facebook,S.facebook],['Instagram',S.instagram,S.instagram]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span>${x[2]?`<a href="${esc(x[2])}">${esc(x[1])}</a>`:`<b>${esc(x[1])}</b>`}</div>`).join('');
 }
 
 function book(id){
@@ -248,13 +254,13 @@ async function send(e){
   const b=$('#bB');b.disabled=true;
   try{
     await rpc('app_book',{p_token:me.token,p_pkg:$('#bP').value,p_day:$('#bD').value,p_min:tm,p_phone:$('#bT').value,p_note:$('#bN').value});
-    hd('mB');$('#bN').value='';toast('Часът е запазен. Очаквайте потвърждение.');prof();
+    hd('mB');$('#bN').value='';toast('Часът е запазен. Очаквайте потвърждение.');prof(1);
   }catch(x){if(!bad(x)){$('#berr').textContent=x.message;sl()}}
   b.disabled=false;return false;
 }
 
 async function my(){
-  menu(false);sh('mM');$('#mL').innerHTML='<p class="mu">Зареждане…</p>';
+  $('#mL').innerHTML='<p class="mu">Зареждане…</p>';
   try{
     const r=await rpc('app_my',{p_token:me.token});
     $('#mL').innerHTML=r.length?r.map(b=>`<div class="bk"><div><b>${esc(b.package_name)}</b><div class="mu">${fd(b.day)}, ${fm(b.start_min)} (${b.duration} мин)</div></div><div class="r"><span class="st ${b.status}">${ST[b.status]}</span>${['pending','confirmed'].includes(b.status)?`<button class="lnk" onclick="cx('${b.id}')">Откажи</button>`:''}</div></div>`).join(''):'<p class="mu">Нямате запазени часове.</p>';
@@ -269,14 +275,41 @@ let PF=null;
 const EM=/^[a-z0-9._+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/,RX={e:[/[^a-z0-9@._+-]/g,'Имейлът може да съдържа само малки английски букви, цифри и . _ - + @, без интервали.'],p:[/[^!-~]/g,'Паролата може да съдържа само английски букви, цифри и символи, без интервали.']};
 addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.f;if(!k)return;const v=t.value,n=v.replace(RX[k][0],'');if(n===v)return;const c=t.selectionStart,q=v.slice(0,c).replace(RX[k][0],'').length;t.value=n;t.setSelectionRange(q,q);const er=t.form&&t.form.querySelector('.err');if(er)er.textContent=RX[k][1];t.classList.remove('shk');void t.offsetWidth;t.classList.add('shk')});
 async function loadPF(){try{PF=await rpc('app_profile',{p_token:me.token})}catch(x){bad(x)}}
-function fillPF(){if(!PF)return;$('#pA').textContent=PF.name.trim().charAt(0).toUpperCase();$('#pNm').textContent=PF.name;$('#pEm').textContent=PF.email;$('#pS').textContent=PF.total+' запазени, '+PF.done+' завършени';$('#uN').value=PF.name;$('#uT').value=PF.phone||''}
-function ptab(t){['H','D','P'].forEach(k=>{$('#tp'+k).classList.toggle('on',k==t);$('#p'+k).hidden=k!=t})}
-async function prof(t='H'){menu(false);ptab(t);my();await loadPF();fillPF()}
-async function upd(e){
-  e.preventDefault();const er=$('#pD .err');er.textContent='';
-  try{await rpc('app_update',{p_token:me.token,p_name:$('#uN').value,p_phone:$('#uT').value});me.name=$('#uN').value.trim();localStorage.me=JSON.stringify(me);await loadPF();fillPF();toast('Данните са запазени')}
+function fillPF(){
+  if(!PF)return;
+  $('#pA').innerHTML=PF.avatar?`<img src="${esc(PF.avatar)}" alt="">`:esc(PF.name.trim().charAt(0).toUpperCase());
+  $('#pNm').textContent=PF.name;$('#pEm').textContent=PF.email;
+  $('#rF').hidden=!PF.can_review;$('#rN').hidden=!!PF.can_review;
+}
+const tg=id=>{const e=$('#'+id);e.hidden=!e.hidden};
+async function prof(l){menu(false);pgs();sh('mM');$('#mL').hidden=!l;my();await loadPF();fillPF()}
+function avt(i){
+  const f=i.files[0];i.value='';if(!f)return;
+  const im=new Image();
+  im.onload=async()=>{
+    const c=document.createElement('canvas'),s=Math.min(im.width,im.height),n=256;c.width=c.height=n;
+    c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,n,n);
+    try{await rpc('app_avatar',{p_token:me.token,p_img:c.toDataURL('image/jpeg',.85)});await loadPF();fillPF();toast('Снимката е добавена')}
+    catch(x){if(!bad(x))toast(x.message)}
+  };
+  im.onerror=()=>toast('Невалидна снимка');im.src=URL.createObjectURL(f);
+}
+let RT=0;
+function star(n){RT=n;document.querySelectorAll('#stR button').forEach((b,i)=>b.classList.toggle('on',i<n))}
+async function rev(e){
+  e.preventDefault();const er=$('#rE');er.textContent='';
+  if(!RT){er.textContent='Изберете оценка от 1 до 5 звезди.';return false}
+  try{await rpc('app_review_add',{p_token:me.token,p_rating:RT,p_comment:$('#rC').value});$('#rC').value='';star(0);toast('Благодарим за отзива!')}
   catch(x){if(!bad(x))er.textContent=x.message}
   return false;
+}
+async function revs(){
+  menu(false);pgs();sh('vR');$('#rl').innerHTML='<p class="mu">Зареждане…</p>';
+  try{
+    const r=await rpc('app_reviews'),st=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+    $('#rl').innerHTML=(r.n?`<p><span class="sr">${st(Math.round(r.avg))}</span> <b>${r.avg}</b> <span class="mu">(${r.n})</span></p>`:'')
+      +(r.list.length?r.list.map(x=>`<div class="rv"><div class="rh"><b>${esc(x.name)}</b><span class="sr">${st(x.rating)}</span></div><div class="mu">${fd(x.created_at.slice(0,10))}</div>${x.comment?`<p>${esc(x.comment)}</p>`:''}</div>`).join(''):'<p class="mu">Още няма отзиви.</p>');
+  }catch(x){$('#rl').innerHTML=`<p class="err">${esc(x.message)}</p>`}
 }
 async function pwd(e){
   e.preventDefault();const er=$('#pP .err');er.textContent='';
@@ -293,7 +326,8 @@ async function dela(e){
   return false;
 }
 authUI();if(me)loadPF();
-rpc('app_public').then(d=>{S=d.s||{};P=d.p||[];render()}).catch(e=>toast('Грешка при зареждане: '+e.message));
+Promise.all([rpc('app_public'),rpc('app_order').catch(()=>[])]).then(([d,o])=>{S=d.s||{};P=d.p||[];const k=o.map(String),i=p=>{const n=k.indexOf(String(p.id));return n<0?999:n};P.sort((a,b)=>i(a)-i(b));render()}).catch(e=>toast('Грешка при зареждане: '+e.message));
+rpc('app_hero').then(h=>{if(h){$('#hi').src=h;$('#hi').hidden=false}}).catch(()=>{});
 </script>
 </body>
 </html>
