@@ -84,6 +84,17 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mu);font-size:14px}
 .bx{display:block;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:20px;margin-top:16px}.bx h3{font-size:26px;margin-bottom:6px}
 .stars{display:flex;gap:6px}.stars button{font-size:34px;line-height:1;color:var(--ln)}.stars .on{color:#E0A526}
 .rv{padding:16px 0;border-bottom:1px solid var(--ln)}.rh{display:flex;justify-content:space-between;gap:12px}.sr{color:#E0A526;letter-spacing:2px;white-space:nowrap}
+.bar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+#toast{bottom:auto;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-36px);width:max-content;border-radius:16px;padding:13px 18px;text-align:left;box-shadow:var(--sh)}
+#toast::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:10px}
+#toast.e::before{background:#E0675B}
+#toast.on{transform:translate(-50%,0)}
+.card,.dr,.pg{overscroll-behavior:contain}
+.pk{gap:14px}.ph{display:flex;gap:14px;align-items:center}.ph h3{font-size:26px;margin-bottom:2px}
+.pi{flex:none;width:92px;height:92px;border-radius:16px;object-fit:cover;background:var(--bg);display:grid;place-content:center;color:var(--ac)}
+.dimg{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:18px;margin-bottom:16px}
+.ct section{padding:44px 20px 48px}.ct h2,.ct h3{font-size:22px;margin:0 0 6px}.ct h3{margin-top:28px}
+.ct .cr{justify-content:flex-start;align-items:center;gap:16px}.ct .ci{flex:none;width:24px;height:24px;color:#A9C7BB}.ct .cr a,.ct .cr span{color:#fff;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -173,6 +184,14 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mu);font-size:14px}
   <div id="rl"></div>
 </div></div>
 
+<div class="md" id="mD"><div class="card">
+  <img class="dimg" id="dI" alt="" hidden>
+  <h2 id="dN" style="font-size:34px;margin-bottom:8px"></h2>
+  <p class="mu" id="dT" style="white-space:pre-line"></p>
+  <div class="meta" style="margin-top:16px"><span class="mu" id="dM"></span><b id="dP"></b></div>
+  <button class="btn w" id="dB">Запази час</button>
+</div></div>
+
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -186,12 +205,13 @@ const fm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const fd=d=>d.split('-').reverse().join('.');
 const DAYS=['Понеделник','Вторник','Сряда','Четвъртък','Петък','Събота','Неделя'];
 const ST={pending:'Чака потвърждение',confirmed:'Потвърден',done:'Завършен',cancelled:'Отказан'};
-let S={},P=[],me=JSON.parse(localStorage.me||'null'),sel=null,pend=false,tm=null,mode='L';
+let S={},P=[],PI={},me=JSON.parse(localStorage.me||'null'),sel=null,pend=false,tm=null,mode='L';
 
 const sh=id=>$('#'+id).classList.add('on'),hd=id=>$('#'+id).classList.remove('on');
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
+let TL=0;
+const toast=(t,x)=>{const n=Date.now();if(n-TL<3000)return;TL=n;const e=$('#toast');e.textContent=t;e.classList.toggle('e',!!x);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
 const menu=o=>{$('#dr').classList.toggle('on',o);$('#ov').classList.toggle('on',o)};
-const pgs=()=>document.querySelectorAll('.pg.on').forEach(x=>x.classList.remove('on')),go=id=>{menu(false);pgs();document.getElementById(id).scrollIntoView({behavior:'smooth'})};
+const pgs=()=>document.querySelectorAll('.pg.on').forEach(x=>x.classList.remove('on')),go=id=>{menu(false);pgs();lk();document.getElementById(id).scrollIntoView({behavior:'smooth'})};
 const rt=document.documentElement;
 const theme=()=>{rt.dataset.t=rt.dataset.t=='dark'?'light':'dark';localStorage.t=rt.dataset.t};
 document.querySelectorAll('.md').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove('on')});
@@ -221,9 +241,9 @@ async function sub(e){
 
 function render(){
   document.title=S.name||'Масажен салон';$('#fn').textContent=S.name||'';
-  $('#pk').innerHTML=P.length?P.map(p=>`<div class="pk"><h3>${esc(p.name)}</h3><p class="mu">${esc(p.description)}</p><div class="meta"><span class="mu">${p.duration} мин</span><b>${(+p.price).toFixed(2)} €</b></div><button class="btn" onclick="book('${p.id}')">Запази час</button></div>`).join(''):'<p class="mu">Скоро ще добавим масажи.</p>';
+  $('#pk').innerHTML=P.length?P.map(p=>`<div class="pk"><div class="ph">${PI[p.id]?`<img class="pi" src="${esc(PI[p.id])}" alt="">`:`<div class="pi">${LEAF}</div>`}<div><h3>${esc(p.name)}</h3><button class="lnk" onclick="det('${p.id}')">Подробности</button></div></div><div class="meta"><span class="mu">${p.duration} мин</span><b>${(+p.price).toFixed(2)} €</b></div><button class="btn" onclick="book('${p.id}')">Запази час</button></div>`).join(''):'<p class="mu">Скоро ще добавим масажи.</p>';
   $('#hrs').innerHTML=DAYS.map((d,i)=>{const h=S.hours&&S.hours[i+1];return `<div><span>${d}</span><b>${h?h[0]+' – '+h[1]:'Почивен ден'}</b></div>`}).join('');
-  $('#ct').innerHTML=[['Адрес',S.address],['Телефон',S.phone,S.phone&&'tel:'+S.phone.replace(/\s/g,'')],['Имейл',S.email,S.email&&'mailto:'+S.email],['Facebook',S.facebook,S.facebook],['Instagram',S.instagram,S.instagram]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span>${x[2]?`<a href="${esc(x[2])}">${esc(x[1])}</a>`:`<b>${esc(x[1])}</b>`}</div>`).join('');
+  $('#ct').innerHTML=[['a',S.address],['p',S.phone,S.phone&&'tel:'+S.phone.replace(/\s/g,'')],['e',S.email,S.email&&'mailto:'+S.email],['f',S.facebook,S.facebook],['i',S.instagram,S.instagram]].filter(x=>x[1]).map(x=>`<div class="cr"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${LB[x[0]]}">${IC[x[0]]}</svg>${x[2]?`<a href="${esc(x[2])}">${esc(x[1])}</a>`:`<span>${esc(x[1])}</span>`}</div>`).join('');
 }
 
 function book(id){
@@ -326,7 +346,25 @@ async function dela(e){
   return false;
 }
 authUI();if(me)loadPF();
-Promise.all([rpc('app_public'),rpc('app_order').catch(()=>[])]).then(([d,o])=>{S=d.s||{};P=d.p||[];const k=o.map(String),i=p=>{const n=k.indexOf(String(p.id));return n<0?999:n};P.sort((a,b)=>i(a)-i(b));render()}).catch(e=>toast('Грешка при зареждане: '+e.message));
+const IC={a:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',p:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',e:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',f:'<path d="M14 8h2V5h-2.5A3.5 3.5 0 0 0 10 8.5V11H8v3h2v6h3v-6h2.2l.5-3H13V8.7c0-.4.3-.7 1-.7z"/>',i:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/>'},LB={a:'Адрес',p:'Телефон',e:'Имейл',f:'Facebook',i:'Instagram'};
+const LEAF='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19 13 11"/></svg>';
+function det(id){
+  const p=P.find(x=>String(x.id)==String(id));if(!p)return;
+  if(PI[p.id])$('#dI').src=PI[p.id];$('#dI').hidden=!PI[p.id];
+  $('#dN').textContent=p.name;$('#dT').textContent=p.description||'';
+  $('#dM').textContent=p.duration+' мин';$('#dP').textContent=(+p.price).toFixed(2)+' €';
+  $('#dB').onclick=()=>{hd('mD');book(p.id)};sh('mD');
+}
+let LY=null;
+function lk(){
+  const o=!!document.querySelector('#dr.on,.md.on,.pg.on'),b=document.body;
+  if(o&&LY===null){LY=scrollY;b.style.position='fixed';b.style.top=-LY+'px';b.style.left=b.style.right='0'}
+  else if(!o&&LY!==null){const y=LY;LY=null;b.style.position=b.style.top=b.style.left=b.style.right='';scrollTo({top:y,behavior:'instant'})}
+}
+new MutationObserver(lk).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true});
+new MutationObserver(()=>document.querySelectorAll('.err').forEach(e=>{const s=e.textContent.trim();if(s){e.textContent='';toast(s,1)}})).observe(document.body,{childList:true,subtree:true,characterData:true});
+
+Promise.all([rpc('app_public'),rpc('app_order').catch(()=>[]),rpc('app_pkg_imgs').catch(()=>({}))]).then(([d,o,m])=>{PI=m||{};S=d.s||{};P=d.p||[];const k=o.map(String),i=p=>{const n=k.indexOf(String(p.id));return n<0?999:n};P.sort((a,b)=>i(a)-i(b));render()}).catch(e=>toast('Грешка при зареждане: '+e.message));
 rpc('app_hero').then(h=>{if(h){$('#hi').src=h;$('#hi').hidden=false}}).catch(()=>{});
 </script>
 </body>
