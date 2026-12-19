@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Масажен салон</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.t=localStorage.t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<style>
+:root{--bg:#F1F4F1;--sf:#fff;--ink:#14221D;--mu:#5C6E67;--ln:#D8E0DB;--ac:#2B6B58;--ai:#fff;--sh:0 8px 28px rgba(20,34,29,.1)}
+:root[data-t=dark]{--bg:#0D1411;--sf:#151F1B;--ink:#EBF1ED;--mu:#8FA29A;--ln:#25332E;--ac:#74C7AC;--ai:#07130E;--sh:0 8px 28px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;padding-top:calc(64px + env(safe-area-inset-top))}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.mu{color:var(--mu)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.logo{position:absolute;left:50%;transform:translateX(-50%);font:600 22px 'Cormorant Garamond',Georgia,serif;white-space:nowrap;max-width:calc(100% - 230px);overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-content:center;gap:5px}
+.ib i{width:22px;height:2px;background:var(--ink);border-radius:2px}
+.btn{display:inline-block;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--ac);color:var(--ai);font-weight:600;transition:transform .15s,filter .2s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6}
+.btn.g{background:none;color:var(--ink);border:1px solid var(--ln)}
+.btn.w{width:100%;margin-top:14px}
+.lnk{color:var(--ac);font-weight:600;padding:4px 0}
+.ov{position:fixed;inset:0;background:rgba(5,12,9,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;bottom:0;left:0;width:min(84vw,320px);background:var(--sf);z-index:31;transform:translateX(-100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:calc(20px + env(safe-area-inset-top)) 16px 24px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.dr.on{transform:none}
+.dr button{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:12px;font-weight:500}
+.dr button:hover{background:var(--bg)}
+.dr .x{width:44px;padding:8px;font-size:22px;text-align:center;align-self:flex-end}
+.dr .sp{flex:1}
+.md{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(5,12,9,.55)}
+.md.on{display:flex}
+.card{background:var(--sf);width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media(min-width:600px){.md{align-items:center}.card{border-radius:24px}}
+.tabs{display:flex;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;padding:10px;border-radius:999px;font-weight:600;color:var(--mu)}
+.tabs .on{background:var(--sf);color:var(--ink);box-shadow:var(--sh)}
+label{display:block;font-size:14px;color:var(--mu);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
+.err{color:#C0443A;font-size:14px;min-height:20px;margin-top:10px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots button{padding:10px 0;border:1px solid var(--ln);border-radius:10px;font-weight:500;transition:background .15s}
+.slots .on{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+section{padding:72px 20px;max-width:980px;margin:auto;scroll-margin-top:64px}
+.hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+h1{font-size:clamp(48px,12vw,96px);max-width:11ch}
+h2{font-size:clamp(34px,7vw,52px);margin-bottom:26px}
+.hero p{max-width:46ch;font-size:18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.pk{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.pk h3{font-size:28px}.pk p{flex:1}
+.meta{display:flex;justify-content:space-between;align-items:baseline}
+.meta b{font:600 26px 'Cormorant Garamond',Georgia,serif}
+.two{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.rw>div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.rw span{color:var(--mu)}
+.rw a{color:var(--ac);text-decoration:none;font-weight:600}
+.bk{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.st{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--ln);white-space:nowrap}
+.st.confirmed,.st.done{color:var(--ac);border-color:var(--ac)}
+.st.cancelled{color:#C0443A;border-color:#C0443A}
+footer{text-align:center;padding:32px 20px 48px;color:var(--mu);font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <button class="ib" onclick="menu(true)" aria-label="Меню"><i></i><i></i><i></i></button>
+  <span class="logo">Масажен салон</span>
+  <button class="btn" onclick="book()">Запази час</button>
+</header>
+
+<div class="ov" id="ov" onclick="menu(false)"></div>
+<nav class="dr" id="dr">
+  <button class="x" onclick="menu(false)" aria-label="Затвори">&times;</button>
+  <div id="dA"></div>
+  <button onclick="go('packages')">Избери своя масаж</button>
+  <button onclick="go('about')">За нас</button>
+  <button onclick="go('contacts')">Контакти</button>
+  <div class="sp"></div>
+  <button onclick="theme()">Светла / тъмна тема</button>
+</nav>
+
+<main>
+  <section class="hero">
+    <h1>Времето е ваше.</h1>
+    <p class="mu">Масажи, които връщат тялото към баланс. Изберете масаж, дата и час — останалото е наша грижа.</p>
+    <div class="cta"><button class="btn" onclick="book()">Запази час</button><button class="btn g" onclick="go('packages')">Виж масажите</button></div>
+  </section>
+
+  <section id="packages">
+    <h2>Избери своя масаж</h2>
+    <div class="grid" id="pk"><p class="mu">Зареждане…</p></div>
+  </section>
+
+  <section id="about">
+    <div class="two">
+      <div><h2>За нас</h2><p class="mu" id="ab"></p></div>
+      <div><h3 style="font-size:28px;margin-bottom:8px">Работно време</h3><div class="rw" id="hrs"></div></div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <h2>Контакти</h2>
+    <div class="rw" id="ct"></div>
+  </section>
+</main>
+<footer>&copy; <span id="fn"></span></footer>
+
+<div class="md" id="mA"><div class="card">
+  <div class="tabs"><button id="tL" class="on" onclick="tab('L')">Вход</button><button id="tR" onclick="tab('R')">Регистрация</button></div>
+  <p class="mu" id="hint"></p>
+  <form id="fA" onsubmit="return sub(event)">
+    <div id="fN" hidden><label for="aN">Име</label><input id="aN" autocomplete="name"></div>
+    <label for="aE">Имейл</label><input id="aE" type="email" required autocomplete="email">
+    <label for="aP">Парола</label><input id="aP" type="password" required minlength="4" autocomplete="current-password">
+    <div class="err" id="aerr"></div>
+    <button class="btn w" id="aB">Вход</button>
+  </form>
+</div></div>
+
+<div class="md" id="mB"><div class="card">
+  <h2 style="font-size:34px;margin-bottom:4px">Запази час</h2>
+  <form onsubmit="return send(event)">
+    <label for="bP">Масаж</label><select id="bP" onchange="sl()"></select>
+    <label for="bD">Дата</label><input id="bD" type="date" required onchange="sl()">
+    <label>Час</label><div class="slots" id="bS"><p class="mu" style="grid-column:1/-1">Изберете дата</p></div>
+    <label for="bT">Телефон</label><input id="bT" type="tel" required placeholder="0888 123 456" autocomplete="tel">
+    <label for="bN">Бележка (по желание)</label><textarea id="bN" rows="2"></textarea>
+    <div class="err" id="berr"></div>
+    <button class="btn w" id="bB">Потвърди резервацията</button>
+  </form>
+</div></div>
+
+<div class="md" id="mM"><div class="card">
+  <h2 style="font-size:34px;margin-bottom:12px">Моите часове</h2>
+  <div id="mL"></div>
+</div></div>
+
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const U='https://ihgjhbbqbmrrupxielun.supabase.co',K='sb_publishable_xfhVnQtfy9V5NWwdVr53pg_fWw9N63h';
+const db=supabase.createClient(U,K);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rpc=async(f,a)=>{const{data,error}=await db.rpc(f,a);if(error)throw error;return data};
+const fm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const fd=d=>d.split('-').reverse().join('.');
+const DAYS=['Понеделник','Вторник','Сряда','Четвъртък','Петък','Събота','Неделя'];
+const ST={pending:'Чака потвърждение',confirmed:'Потвърден',done:'Завършен',cancelled:'Отказан'};
+let S={},P=[],me=JSON.parse(localStorage.me||'null'),sel=null,pend=false,tm=null,mode='L';
+
+const sh=id=>$('#'+id).classList.add('on'),hd=id=>$('#'+id).classList.remove('on');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
+const menu=o=>{$('#dr').classList.toggle('on',o);$('#ov').classList.toggle('on',o)};
+const go=id=>{menu(false);document.getElementById(id).scrollIntoView({behavior:'smooth'})};
+const rt=document.documentElement;
+const theme=()=>{rt.dataset.t=rt.dataset.t=='dark'?'light':'dark';localStorage.t=rt.dataset.t};
+document.querySelectorAll('.md').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key=='Escape'){menu(false);document.querySelectorAll('.md.on').forEach(m=>m.classList.remove('on'))}});
+
+function authUI(){
+  $('#dA').innerHTML=me?`<button onclick="my()">Моите часове</button>`:`<button onclick="auth()">Вход и регистрация</button>`;
+  if(me)$('#dA').innerHTML+=`<button onclick="out()">Изход (${esc(me.name)})</button>`;
+}
+function out(){me=null;localStorage.removeItem('me');authUI();menu(false)}
+function bad(x){if(/влезте отново/.test(x.message)){out();auth('Сесията е изтекла — влезте отново.');return true}return false}
+
+function tab(m){mode=m;$('#tL').classList.toggle('on',m=='L');$('#tR').classList.toggle('on',m=='R');$('#fN').hidden=m=='L';$('#aN').required=m=='R';$('#aB').textContent=m=='L'?'Вход':'Създай профил';$('#aP').autocomplete=m=='L'?'current-password':'new-password';$('#aerr').textContent=''}
+function auth(h=''){menu(false);tab('L');$('#hint').textContent=h;sh('mA')}
+async function sub(e){
+  e.preventDefault();const b=$('#aB');b.disabled=true;$('#aerr').textContent='';
+  try{
+    const r=mode=='L'?await rpc('app_login',{p_email:$('#aE').value,p_pass:$('#aP').value})
+                     :await rpc('app_register',{p_name:$('#aN').value,p_email:$('#aE').value,p_pass:$('#aP').value});
+    me=r;localStorage.me=JSON.stringify(r);hd('mA');authUI();$('#fA').reset();toast('Добре дошли, '+r.name);
+    if(pend){pend=false;book(sel)}
+  }catch(x){$('#aerr').textContent=x.message}
+  b.disabled=false;return false;
+}
+
+function render(){
+  document.title=S.name||'Масажен салон';$('.logo').textContent=S.name||'';$('#fn').textContent=S.name||'';
+  $('#pk').innerHTML=P.length?P.map(p=>`<div class="pk"><h3>${esc(p.name)}</h3><p class="mu">${esc(p.description)}</p><div class="meta"><span class="mu">${p.duration} мин</span><b>${(+p.price).toFixed(2)} €</b></div><button class="btn" onclick="book('${p.id}')">Запази час</button></div>`).join(''):'<p class="mu">Скоро ще добавим масажи.</p>';
+  $('#ab').textContent=S.about||'';
+  $('#hrs').innerHTML=DAYS.map((d,i)=>{const h=S.hours&&S.hours[i+1];return `<div><span>${d}</span><b>${h?h[0]+' – '+h[1]:'Почивен ден'}</b></div>`}).join('');
+  $('#ct').innerHTML=[['Телефон',S.phone,S.phone&&'tel:'+S.phone.replace(/\s/g,'')],['Имейл',S.email,S.email&&'mailto:'+S.email],['Адрес',S.address]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span>${x[2]?`<a href="${esc(x[2])}">${esc(x[1])}</a>`:`<b>${esc(x[1])}</b>`}</div>`).join('');
+}
+
+function book(id){
+  sel=id||null;
+  if(!me){pend=true;return auth('Влезте или се регистрирайте, за да запазите час.')}
+  if(!P.length)return toast('Все още няма налични масажи');
+  menu(false);
+  $('#bP').innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.name)} — ${p.duration} мин, ${(+p.price).toFixed(2)} €</option>`).join('');
+  if(sel)$('#bP').value=sel;
+  const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),n=new Date();
+  $('#bD').min=iso(n);$('#bD').max=iso(new Date(n.getTime()+90*864e5));$('#bD').value='';
+  tm=null;$('#bS').innerHTML='<p class="mu" style="grid-column:1/-1">Изберете дата</p>';$('#berr').textContent='';
+  sh('mB');
+}
+async function sl(){
+  tm=null;const d=$('#bD').value,p=$('#bP').value;if(!d)return;
+  $('#bS').innerHTML='<p class="mu" style="grid-column:1/-1">Зареждане…</p>';
+  try{
+    const s=await rpc('app_slots',{p_day:d,p_pkg:p});
+    $('#bS').innerHTML=s.length?s.map(m=>`<button type="button" onclick="pick(this,${m})">${fm(m)}</button>`).join(''):'<p class="mu" style="grid-column:1/-1">Няма свободни часове за тази дата.</p>';
+  }catch(e){$('#bS').innerHTML=`<p class="err" style="grid-column:1/-1">${esc(e.message)}</p>`}
+}
+function pick(b,m){tm=m;document.querySelectorAll('#bS button').forEach(x=>x.classList.toggle('on',x===b))}
+async function send(e){
+  e.preventDefault();$('#berr').textContent='';
+  if(tm===null){$('#berr').textContent='Изберете час.';return false}
+  const b=$('#bB');b.disabled=true;
+  try{
+    await rpc('app_book',{p_token:me.token,p_pkg:$('#bP').value,p_day:$('#bD').value,p_min:tm,p_phone:$('#bT').value,p_note:$('#bN').value});
+    hd('mB');$('#bN').value='';toast('Часът е запазен. Очаквайте потвърждение.');my();
+  }catch(x){if(!bad(x)){$('#berr').textContent=x.message;sl()}}
+  b.disabled=false;return false;
+}
+
+async function my(){
+  menu(false);sh('mM');$('#mL').innerHTML='<p class="mu">Зареждане…</p>';
+  try{
+    const r=await rpc('app_my',{p_token:me.token});
+    $('#mL').innerHTML=r.length?r.map(b=>`<div class="bk"><div><b>${esc(b.package_name)}</b><div class="mu">${fd(b.day)}, ${fm(b.start_min)} (${b.duration} мин)</div></div><div class="r"><span class="st ${b.status}">${ST[b.status]}</span>${['pending','confirmed'].includes(b.status)?`<button class="lnk" onclick="cx('${b.id}')">Откажи</button>`:''}</div></div>`).join(''):'<p class="mu">Нямате запазени часове.</p>';
+  }catch(x){hd('mM');if(!bad(x))toast(x.message)}
+}
+async function cx(id){
+  if(!confirm('Да откажем ли този час?'))return;
+  try{await rpc('app_cancel',{p_token:me.token,p_id:id});toast('Часът е отказан');my()}catch(x){if(!bad(x))toast(x.message)}
+}
+
+authUI();
+rpc('app_public').then(d=>{S=d.s||{};P=d.p||[];render()}).catch(e=>toast('Грешка при зареждане: '+e.message));
+</script>
+</body>
+</html>
