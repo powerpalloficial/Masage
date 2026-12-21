@@ -6,141 +6,135 @@
 <meta name="theme-color" content="#0B0B0D"><meta name="color-scheme" content="dark">
 <title>Масажен салон</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.dataset.t='dark'</script>
 <style>
-:root{--bg:#F1F4F1;--sf:#fff;--ink:#14221D;--mu:#5C6E67;--ln:#D8E0DB;--ac:#2B6B58;--ai:#fff;--sh:0 8px 28px rgba(20,34,29,.1)}
-:root[data-t=dark]{--bg:#0D1411;--sf:#151F1B;--ink:#EBF1ED;--mu:#8FA29A;--ln:#25332E;--ac:#74C7AC;--ai:#07130E;--sh:0 8px 28px rgba(0,0,0,.45)}
+:root{--bg:#0B0B0D;--sf:#141416;--ink:#ECE8DF;--mu:#9C9DA5;--ln:rgba(201,203,210,.28);--ls:rgba(232,234,240,.9);--ac:#D8B86A;--ai:#17120A;--gd:linear-gradient(135deg,#F4DE9F,#CFA94F 52%,#A8802E);--sh:0 12px 32px rgba(0,0,0,.65);--rt:#E58B80}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;padding-top:calc(64px + env(safe-area-inset-top))}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:radial-gradient(900px 480px at 50% -120px,rgba(216,184,106,.09),transparent 70%) no-repeat,var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;padding-top:calc(64px + env(safe-area-inset-top))}
+h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08}
+h2{font-size:clamp(34px,7vw,52px);margin-bottom:26px;background:var(--gd);-webkit-background-clip:text;background-clip:text;color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ls);outline-offset:2px}
 .mu{color:var(--mu)}
-.bar{position:fixed;top:0;left:0;right:0;z-index:20;height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
-.logo{position:absolute;left:50%;transform:translateX(-50%);font:600 22px 'Cormorant Garamond',Georgia,serif;white-space:nowrap;max-width:calc(100% - 230px);overflow:hidden;text-overflow:ellipsis}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;background:var(--bg);border-bottom:1px solid var(--ln)}
 .ib{width:44px;height:44px;border-radius:12px;display:grid;place-content:center;gap:5px}
-.ib i{width:22px;height:2px;background:var(--ink);border-radius:2px}
-.btn{display:inline-block;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--ac);color:var(--ai);font-weight:600;transition:transform .15s,filter .2s}
+.ib i{width:22px;height:2px;border-radius:2px;background:#fff}
+.ib svg{display:none;width:26px;height:26px;color:#fff}
+.ib.back i{display:none}.ib.back svg{display:block}
+.btn{display:inline-block;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--gd);color:var(--ai);font-weight:600;box-shadow:0 4px 14px rgba(168,128,46,.25);transition:transform .15s,filter .2s}
 .btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6}
-.btn.g{background:none;color:var(--ink);border:1px solid var(--ln)}
+.btn.g{background:none;color:var(--ink);border:1px solid var(--ln);box-shadow:none}
+.btn.dng{color:var(--rt)}
 .btn.w{width:100%;margin-top:14px}
 .lnk{color:var(--ac);font-weight:600;padding:4px 0}
-.ov{position:fixed;inset:calc(64px + env(safe-area-inset-top)) 0 0;background:rgba(5,12,9,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.ov{position:fixed;inset:calc(64px + env(safe-area-inset-top)) 0 0;background:rgba(0,0,0,.66);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 .ov.on{opacity:1;pointer-events:auto}
-.dr{position:fixed;top:calc(64px + env(safe-area-inset-top));left:0;right:0;z-index:31;background:var(--sf);border-bottom:1px solid var(--ln);box-shadow:var(--sh);padding:8px 12px 12px;display:flex;flex-direction:column;gap:2px;max-height:calc(100svh - 64px - env(safe-area-inset-top));overflow:auto;transform:translateY(-10px);opacity:0;visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility .25s}
+.dr{position:fixed;top:calc(64px + env(safe-area-inset-top));left:0;right:0;z-index:31;background:var(--sf);border-bottom:1px solid var(--ln);box-shadow:var(--sh);padding:8px 12px 12px;display:flex;flex-direction:column;gap:2px;max-height:calc(100svh - 64px - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;transform:translateY(-10px);opacity:0;visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility .25s}
 .dr.on{transform:none;opacity:1;visibility:visible}
 .dr button{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:12px;font-weight:500}
 .dr button:hover{background:var(--bg)}
-.dr .ex{color:#C0443A}
-.uh{display:flex;gap:14px;align-items:center;margin-bottom:16px}
-.av{flex:none;width:54px;height:54px;border-radius:50%;background:var(--ac);color:var(--ai);display:grid;place-content:center;font:600 26px 'Cormorant Garamond',Georgia,serif}
-.shk{animation:shk .25s}
-@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.md{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(5,12,9,.55)}
+.dr .ex{color:var(--rt)}
+.hi{display:block;width:100%;height:auto}
+section{padding:72px 20px;max-width:980px;margin:auto;scroll-margin-top:64px}
+#packages{max-width:720px;padding:44px 10px 52px}
+#packages h2{padding:0 10px}
+#pk{display:grid;gap:18px}
+.pm{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--ln);box-shadow:var(--sh);background:var(--sf)}
+.pm img{display:block;width:100%;height:auto}
+.pm .bkb{position:absolute;right:14px;bottom:14px;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+.pk{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.pk h3{font-size:28px}
+.meta{display:flex;justify-content:space-between;align-items:baseline}
+.meta b{font:600 26px 'Cormorant Garamond',Georgia,serif}
+.ct{background:linear-gradient(180deg,#0E1914,#08100C);border-top:1px solid var(--ln);color:#E7E4DC}
+.ct section{padding:44px 20px 48px}
+.ct h2,.ct h3{font-size:22px;margin:0 0 6px}
+.ct h3{margin-top:28px;background:var(--gd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rw>div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.rw>.cr{justify-content:flex-start;align-items:center}
+.rw span{color:#B9BCC4}
+.rw b{font-weight:500}
+.rw a{color:var(--ink);text-decoration:none;font-weight:500}
+.cr a,.cr b{overflow-wrap:anywhere}
+.ci{flex:none;width:24px;height:24px;color:var(--ac)}
+footer{text-align:center;padding:32px 20px 48px;color:var(--mu);font-size:14px}
+.md{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.66)}
 .md.on{display:flex}
-.card{background:var(--sf);width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.card{background:var(--sf);width:100%;max-width:460px;max-height:92vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--ln);border-bottom:0;border-radius:24px 24px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(24px);opacity:0}}
-@media(min-width:600px){.md{align-items:center}.card{border-radius:24px}}
-.tabs{display:flex;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:16px}
+@media(min-width:600px){.md{align-items:center}.card{border-radius:24px;border-bottom:1px solid var(--ln)}}
+.card form>label:first-child{margin-top:0}
+.tabs{display:flex;background:var(--bg);border:1px solid var(--ln);border-radius:999px;padding:4px;margin-bottom:16px}
 .tabs button{flex:1;padding:10px;border-radius:999px;font-weight:600;color:var(--mu)}
 .tabs .on{background:var(--sf);color:var(--ink);box-shadow:var(--sh)}
 label{display:block;font-size:14px;color:var(--mu);margin:14px 0 6px}
-input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
-.err{color:#C0443A;font-size:14px;min-height:20px;margin-top:10px}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.slots button{padding:10px 0;border:1px solid var(--ln);border-radius:10px;font-weight:500;transition:background .15s}
-.slots .on{background:var(--ac);color:var(--ai);border-color:var(--ac)}
-section{padding:72px 20px;max-width:980px;margin:auto;scroll-margin-top:64px}
-.hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;gap:22px}
-h1{font-size:clamp(48px,12vw,96px);max-width:11ch}
-h2{font-size:clamp(34px,7vw,52px);margin-bottom:26px}
-.hero p{max-width:46ch;font-size:18px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-.pk{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.pk h3{font-size:28px}.pk p{flex:1}
-.meta{display:flex;justify-content:space-between;align-items:baseline}
-.meta b{font:600 26px 'Cormorant Garamond',Georgia,serif}
-.two{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.rw>div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--ln)}
-.rw span{color:var(--mu)}
-.rw a{color:var(--ac);text-decoration:none;font-weight:600}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ls);box-shadow:0 0 0 3px rgba(232,234,240,.16)}
+.pf{position:relative}
+.pf input{padding-right:48px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-content:center;color:var(--mu)}
+.eye svg{width:22px;height:22px}
+.eye line{display:none}
+.eye.on{color:var(--ink)}.eye.on line{display:block}
+.shk{animation:shk .25s}
+@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px}
+.ch b{font:600 22px 'Cormorant Garamond',Georgia,serif;text-align:center}
+.ch button,.ch i{flex:none;width:40px;height:40px}
+.ch button{border:1px solid var(--ln);border-radius:50%;font-size:20px;line-height:1}
+.ch button:disabled{opacity:.3}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cg span{font-size:12px;color:var(--mu);padding:2px 0}
+.cg button{aspect-ratio:1;border:1px solid var(--ln);border-radius:12px;font-weight:600}
+.cg button:disabled{opacity:.28;border-color:transparent}
+.cg .cl{color:var(--mu);text-decoration:line-through}
+.sch{display:grid;gap:8px}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--ln);border-radius:14px;font-weight:600}
+.tr b{font-weight:600;color:var(--ac)}
+.tr.on{background:var(--gd);color:var(--ai);border-color:transparent}.tr.on b{color:var(--ai)}
+.tr.x{opacity:.5}.tr.x b{color:var(--mu)}
+#cM{white-space:pre-line}
+.pg{position:fixed;inset:calc(64px + env(safe-area-inset-top)) 0 0;z-index:25;background:var(--bg);overflow:auto;overscroll-behavior:contain;display:none}
+.pg.on{display:block}
+.pw{max-width:560px;margin:auto;padding:24px 20px 60px}
+.pw h2{margin-bottom:16px}
+.uh{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.uh b{font-size:22px}
+.av{flex:none;width:88px;height:88px;margin:0;border-radius:50%;background:var(--gd);color:var(--ai);display:grid;place-content:center;font:600 40px 'Cormorant Garamond',Georgia,serif;overflow:hidden;cursor:pointer}
+.av img{width:100%;height:100%;object-fit:cover}
+.bx{display:block;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:20px;margin-top:16px}
+.bx h3{font-size:26px;margin-bottom:6px}
 .bk{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--ln)}
 .r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .st{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--ln);white-space:nowrap}
 .st.confirmed,.st.done{color:var(--ac);border-color:var(--ac)}
-.st.cancelled{color:#C0443A;border-color:#C0443A}
-footer{text-align:center;padding:32px 20px 48px;color:var(--mu);font-size:14px}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90vw;text-align:center}
+.st.cancelled{color:var(--rt);border-color:var(--rt)}
+.stars{display:flex;gap:6px;margin-top:14px}
+.stars button{font-size:34px;line-height:1;color:var(--ln)}
+.stars .on{color:var(--ac)}
+.rv{padding:16px 0;border-bottom:1px solid var(--ln)}
+.rh{display:flex;justify-content:space-between;gap:12px}
+.sr{color:var(--ac);letter-spacing:2px;white-space:nowrap}
+#toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-36px);background:#1F9D55;color:#fff;font-weight:600;padding:13px 20px;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.e{background:#D62F2F}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-.hi{display:block;width:100%;height:auto}
-.ct{background:#1F4A3C;color:#EAF3EE}.ct .mu,.ct .rw span{color:#A9C7BB}.ct .rw a{color:#fff}.ct .rw>div{border-color:rgba(255,255,255,.2)}.ct h3{font-size:28px;margin:36px 0 8px}
-.pg{position:fixed;inset:calc(64px + env(safe-area-inset-top)) 0 0;z-index:25;background:var(--bg);overflow:auto;display:none}.pg.on{display:block}
-.pw{max-width:560px;margin:auto;padding:20px 20px 60px}
-.av.big{width:88px;height:88px;margin:0;font-size:40px;overflow:hidden;cursor:pointer}.av img{width:100%;height:100%;object-fit:cover}
-.bx{display:block;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:20px;margin-top:16px}.bx h3{font-size:26px;margin-bottom:6px}
-.stars{display:flex;gap:6px}.stars button{font-size:34px;line-height:1;color:var(--ln)}.stars .on{color:#E0A526}
-.rv{padding:16px 0;border-bottom:1px solid var(--ln)}.rh{display:flex;justify-content:space-between;gap:12px}.sr{color:#E0A526;letter-spacing:2px;white-space:nowrap}
-.bar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
-#toast{bottom:auto;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-36px);width:max-content;border-radius:16px;padding:13px 18px;text-align:left;box-shadow:var(--sh)}
-#toast::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:10px}
-#toast.e::before{background:#E0675B}
-#toast.on{transform:translate(-50%,0)}
-.card,.dr,.pg{overscroll-behavior:contain}
-.pk{gap:14px}.ph{display:flex;gap:14px;align-items:center}.ph h3{font-size:26px;margin-bottom:2px}
-.pi{flex:none;width:92px;height:92px;border-radius:16px;object-fit:cover;background:var(--bg);display:grid;place-content:center;color:var(--ac)}
-.dimg{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:18px;margin-bottom:16px}
-.ct section{padding:44px 20px 48px}.ct h2,.ct h3{font-size:22px;margin:0 0 6px}.ct h3{margin-top:28px}
-.ct .cr{justify-content:flex-start;align-items:center;gap:16px}.ct .ci{flex:none;width:24px;height:24px;color:#A9C7BB}.ct .cr a,.ct .cr span{color:#fff;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
-/* Луксозна тъмна тема: черно, злато, сребро */
-:root,:root[data-t]{--bg:#0B0B0D;--sf:#141416;--ink:#ECE8DF;--mu:#9C9DA5;--ln:rgba(216,184,106,.2);--ac:#D8B86A;--ai:#17120A;--sh:0 12px 32px rgba(0,0,0,.65);--gd:linear-gradient(135deg,#F4DE9F,#CFA94F 52%,#A8802E)}
-html{background:var(--bg)}
-body{background:radial-gradient(900px 480px at 50% -120px,rgba(216,184,106,.09),transparent 70%) no-repeat,var(--bg)}
-h2{background:var(--gd);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bar{background:#0B0B0D;border-bottom:1px solid rgba(216,184,106,.3)}
-.ib i{background:var(--ac)}
-.btn{background:var(--gd);color:var(--ai);box-shadow:0 4px 14px rgba(168,128,46,.25)}
-.btn.g{background:none;color:var(--ink);border:1px solid rgba(201,203,210,.35);box-shadow:none}
-.lnk,.rw a{color:var(--ac)}
-.av{background:var(--gd);color:var(--ai)}
-.slots .on{background:var(--gd);color:var(--ai);border-color:transparent}
-.ov,.md{background:rgba(0,0,0,.66)}
-.card{border:1px solid rgba(216,184,106,.2);border-bottom:0}
-.dr .ex,.err{color:#E58B80}.st.cancelled{color:#E58B80;border-color:#E58B80}
-#toast{background:#17171A;color:var(--ink);border:1px solid rgba(216,184,106,.45)}
-footer{border-top:1px solid rgba(216,184,106,.18)}
-.ct{background:linear-gradient(180deg,#0E1914,#08100C);border-top:1px solid rgba(216,184,106,.3);color:#E7E4DC}
-.ct .mu,.ct .rw span{color:#B9BCC4}.ct .rw a{color:#fff}.ct .rw>div,.ct .cr{border-color:rgba(216,184,106,.2)}
-.ct h2,.ct h3{background:var(--gd);-webkit-background-clip:text;background-clip:text;color:transparent}.ct .ci{color:var(--ac)}
-#packages{max-width:none;padding:44px 10px 52px}#packages h2{padding:0 10px}
-#pk{max-width:720px;margin:auto;grid-template-columns:1fr;gap:18px}
-.pm{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(216,184,106,.35);box-shadow:var(--sh);background:var(--sf)}
-.pm img{display:block;width:100%;height:auto}
-.pm .bkb{position:absolute;right:14px;bottom:14px;box-shadow:0 8px 20px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
 
-<header class="bar">
-  <button class="ib" onclick="menu(!$('#dr').classList.contains('on'))" aria-label="Меню"><i></i><i></i><i></i></button>
-  <button class="btn" onclick="book()">Запази час</button>
-</header>
+<header class="bar"><button class="ib" id="ib" onclick="ibtn()" aria-label="Меню"><i></i><i></i><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></header>
 
 <div class="ov" id="ov" onclick="menu(false)"></div>
 <nav class="dr" id="dr"></nav>
 
 <main>
   <img class="hi" id="hi" alt="" hidden>
-
   <section id="packages">
     <h2>Избери своя масаж</h2>
-    <div class="grid" id="pk"><p class="mu">Зареждане…</p></div>
+    <div id="pk"><p class="mu">Зареждане…</p></div>
   </section>
-
 </main>
 <div class="ct"><section id="contacts">
   <h2>Контакти</h2>
@@ -157,56 +151,52 @@ footer{border-top:1px solid rgba(216,184,106,.18)}
     <div id="fN" hidden><label for="aN">Име</label><input id="aN" autocomplete="name"></div>
     <label for="aE">Имейл</label><input id="aE" type="text" inputmode="email" required autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" data-f="e">
     <label for="aP">Парола</label><input id="aP" type="password" required minlength="4" autocomplete="current-password" data-f="p">
-    <div class="err" id="aerr"></div>
     <button class="btn w" id="aB">Вход</button>
   </form>
 </div></div>
 
 <div class="md" id="mB"><div class="card">
-  <h2 style="font-size:34px;margin-bottom:4px">Запази час</h2>
   <form onsubmit="return send(event)">
-    <label for="bP">Масаж</label><select id="bP" onchange="sl()"></select>
-    <label for="bD">Дата</label><input id="bD" type="date" required onchange="sl()">
-    <label>Час</label><div class="slots" id="bS"><p class="mu" style="grid-column:1/-1">Изберете дата</p></div>
+    <label for="bP">Масаж</label><select id="bP" onchange="bsel()"></select>
+    <div id="bC"></div>
     <label for="bT">Телефон</label><input id="bT" type="tel" required placeholder="0888 123 456" autocomplete="tel">
     <label for="bN">Бележка (по желание)</label><textarea id="bN" rows="2"></textarea>
-    <div class="err" id="berr"></div>
     <button class="btn w" id="bB">Потвърди резервацията</button>
   </form>
 </div></div>
 
+<div class="md" id="mC"><div class="card">
+  <p id="cM"></p>
+  <button class="btn w" onclick="hd('mC')">Разбрах</button>
+</div></div>
+
 <div class="pg" id="mM"><div class="pw">
-  <button class="lnk" onclick="hd('mM')">‹ Назад</button>
-  <div class="uh" style="margin-top:12px"><label class="av big" id="pA" for="pF" title="Добави снимка">?</label><input type="file" id="pF" accept="image/*" hidden onchange="avt(this)"><div><b id="pNm" style="font-size:22px"></b><div class="mu" id="pEm"></div></div></div>
-  <button class="btn w" style="margin-top:0" onclick="hd('mM');book()">Запази час</button>
+  <div class="uh"><label class="av" id="pA" for="pF" title="Добави снимка">?</label><input type="file" id="pF" accept="image/*" hidden onchange="avt(this)"><div><b id="pNm"></b><div class="mu" id="pEm"></div></div></div>
   <button class="btn g w" onclick="tg('mL')">Запазени часове</button>
   <div id="mL" hidden></div>
   <div class="bx"><h3>Остави отзив</h3>
+    <p class="mu" id="rN">Отзив можете да оставите след осъществен масаж — по един за всеки масаж.</p>
     <form id="rF" hidden onsubmit="return rev(event)">
+      <label for="rB">Масаж</label><select id="rB"></select>
       <div class="stars" id="stR"><button type="button" onclick="star(1)" aria-label="1 звезда">★</button><button type="button" onclick="star(2)" aria-label="2 звезди">★</button><button type="button" onclick="star(3)" aria-label="3 звезди">★</button><button type="button" onclick="star(4)" aria-label="4 звезди">★</button><button type="button" onclick="star(5)" aria-label="5 звезди">★</button></div>
       <label for="rC">Коментар</label><textarea id="rC" rows="3"></textarea>
-      <div class="err" id="rE"></div>
       <button class="btn w">Изпрати отзива</button>
     </form>
-    <p class="mu" id="rN">Отзив можете да оставите след преминал масаж.</p>
   </div>
   <form class="bx" id="pP" onsubmit="return pwd(event)"><h3>Промяна на паролата</h3>
     <label for="wO">Текуща парола</label><input id="wO" type="password" required autocomplete="current-password" data-f="p">
     <label for="wN">Нова парола</label><input id="wN" type="password" required minlength="4" autocomplete="new-password" data-f="p">
     <label for="wR">Повтори новата парола</label><input id="wR" type="password" required autocomplete="new-password" data-f="p">
-    <div class="err"></div>
     <button class="btn w">Смени паролата</button>
   </form>
   <form class="bx" onsubmit="return dela(event)"><h3>Изтриване на профила</h3>
     <label for="dP">Въведете паролата си</label><input id="dP" type="password" required autocomplete="current-password" data-f="p">
-    <div class="err" id="dE"></div>
-    <button class="btn g w" style="color:#C0443A">Изтрий профила</button>
+    <button class="btn g dng w">Изтрий профила</button>
   </form>
 </div></div>
 
 <div class="pg" id="vR"><div class="pw">
-  <button class="lnk" onclick="hd('vR')">‹ Назад</button>
-  <h2 style="margin:8px 0 16px">Отзиви</h2>
+  <h2>Отзиви</h2>
   <div id="rl"></div>
 </div></div>
 
@@ -221,39 +211,61 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const rpc=async(f,a)=>{const{data,error}=await db.rpc(f,a);if(error)throw error;return data};
 const fm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const fd=d=>d.split('-').reverse().join('.');
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const addM=(m,n)=>{const d=new Date(m+'-01T12:00:00');d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)};
 const DAYS=['Понеделник','Вторник','Сряда','Четвъртък','Петък','Събота','Неделя'];
+const DS=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
+const MN=['Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември'];
 const ST={pending:'Чака потвърждение',confirmed:'Потвърден',done:'Завършен',cancelled:'Отказан'};
-let S={},P=[],PI={},me=JSON.parse(localStorage.me||'null'),sel=null,pend=false,tm=null,mode='L';
+const HOR=90;
+const EM=/^[a-z0-9._+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/,RX={e:[/[^a-z0-9@._+-]/g,'Имейлът може да съдържа само малки английски букви, цифри и . _ - + @, без интервали.'],p:[/[^!-~]/g,'Паролата може да съдържа само английски букви, цифри и символи, без интервали.']};
+const IC={a:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',p:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',e:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',f:'<path d="M14 8h2V5h-2.5A3.5 3.5 0 0 0 10 8.5V11H8v3h2v6h3v-6h2.2l.5-3H13V8.7c0-.4.3-.7 1-.7z"/>',i:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/>'},LB={a:'Адрес',p:'Телефон',e:'Имейл',f:'Facebook',i:'Instagram'};
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="20" x2="20" y2="4"/></svg>';
+let S={},P=[],PI={},CL=[],PF=null,me=JSON.parse(localStorage.me||'null'),sel=null,pend=false,mode='L',RT=0,BM='',BD=null,DY=null,tm=null,TL=0,LY=null;
 
 const sh=id=>$('#'+id).classList.add('on'),hd=id=>$('#'+id).classList.remove('on');
-let TL=0;
 const toast=(t,x)=>{const n=Date.now();if(n-TL<3000)return;TL=n;const e=$('#toast');e.textContent=t;e.classList.toggle('e',!!x);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
 const menu=o=>{$('#dr').classList.toggle('on',o);$('#ov').classList.toggle('on',o)};
-const pgs=()=>document.querySelectorAll('.pg.on').forEach(x=>x.classList.remove('on')),go=id=>{menu(false);pgs();lk();document.getElementById(id).scrollIntoView({behavior:'smooth'})};
-const rt=document.documentElement;
-const theme=()=>{rt.dataset.t=rt.dataset.t=='dark'?'light':'dark';localStorage.t=rt.dataset.t};
-document.querySelectorAll('.md').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove('on')});
-addEventListener('keydown',e=>{if(e.key=='Escape'){menu(false);document.querySelectorAll('.md.on').forEach(m=>m.classList.remove('on'))}});
+const pgs=()=>document.querySelectorAll('.pg.on').forEach(x=>x.classList.remove('on'));
+const ibtn=()=>$('#dr').classList.contains('on')?menu(false):$('.pg.on')?pgs():menu(true);
+const go=id=>{menu(false);pgs();sync();document.getElementById(id).scrollIntoView({behavior:'smooth'})};
+const tg=id=>{const e=$('#'+id);e.hidden=!e.hidden};
+function sync(){
+  const o=!!document.querySelector('#dr.on,.md.on,.pg.on'),b=document.body;
+  if(o&&LY===null){LY=scrollY;b.style.position='fixed';b.style.top=-LY+'px';b.style.left=b.style.right='0'}
+  else if(!o&&LY!==null){const y=LY;LY=null;b.style.position=b.style.top=b.style.left=b.style.right='';scrollTo({top:y,behavior:'instant'})}
+  $('#ib').classList.toggle('back',!!$('.pg.on')&&!$('#dr.on'));
+}
+new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true});
+document.querySelectorAll('.md').forEach(m=>m.onclick=e=>{if(e.target===m)hd(m.id)});
+addEventListener('keydown',e=>{if(e.key=='Escape'){menu(false);document.querySelectorAll('.md.on').forEach(m=>hd(m.id))}});
+document.querySelectorAll('input[type=password]').forEach(i=>{
+  const w=document.createElement('div'),b=document.createElement('button');
+  w.className='pf';b.type='button';b.className='eye';b.setAttribute('aria-label','Покажи паролата');b.innerHTML=EYE;
+  b.onclick=()=>{const s=i.type=='password';i.type=s?'text':'password';b.classList.toggle('on',s)};
+  i.form.addEventListener('reset',()=>{i.type='password';b.classList.remove('on')});
+  i.replaceWith(w);w.append(i,b);
+});
+addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.f;if(!k)return;const v=t.value,n=v.replace(RX[k][0],'');if(n===v)return;const c=t.selectionStart,q=v.slice(0,c).replace(RX[k][0],'').length;t.value=n;t.setSelectionRange(q,q);toast(RX[k][1],1);t.classList.remove('shk');void t.offsetWidth;t.classList.add('shk')});
 
 function authUI(){
   $('#dr').innerHTML=(me?`<button onclick="prof()">Профил</button>`:`<button onclick="auth()">Вход и регистрация</button>`)
    +`<button onclick="go('packages')">Избери своя масаж</button><button onclick="go('contacts')">Контакти</button><button onclick="revs()">Отзиви</button>`
    +(me?`<button class="ex" onclick="out()">Изход</button>`:'');
 }
-function out(){me=null;PF=null;localStorage.removeItem('me');authUI();menu(false);hd('mM')}
+function out(){me=null;PF=null;localStorage.removeItem('me');authUI();menu(false);pgs()}
 function bad(x){if(/влезте отново/.test(x.message)){out();auth('Сесията е изтекла — влезте отново.');return true}return false}
-
-function tab(m){mode=m;$('#tL').classList.toggle('on',m=='L');$('#tR').classList.toggle('on',m=='R');$('#fN').hidden=m=='L';$('#aN').required=m=='R';$('#aB').textContent=m=='L'?'Вход':'Създай профил';$('#aP').autocomplete=m=='L'?'current-password':'new-password';$('#aerr').textContent=''}
+function tab(m){mode=m;$('#tL').classList.toggle('on',m=='L');$('#tR').classList.toggle('on',m=='R');$('#fN').hidden=m=='L';$('#aN').required=m=='R';$('#aB').textContent=m=='L'?'Вход':'Създай профил';$('#aP').autocomplete=m=='L'?'current-password':'new-password'}
 function auth(h=''){menu(false);tab('L');$('#hint').textContent=h;sh('mA')}
 async function sub(e){
-  e.preventDefault();const b=$('#aB');b.disabled=true;$('#aerr').textContent='';
+  e.preventDefault();const b=$('#aB');b.disabled=true;
   try{
     if(!EM.test($('#aE').value))throw new Error('Въведете валиден имейл — само малки английски букви.');
     const r=mode=='L'?await rpc('app_login',{p_email:$('#aE').value,p_pass:$('#aP').value})
                      :await rpc('app_register',{p_name:$('#aN').value,p_email:$('#aE').value,p_pass:$('#aP').value});
     me=r;localStorage.me=JSON.stringify(r);hd('mA');authUI();$('#fA').reset();toast('Добре дошли, '+r.name);loadPF();
     if(pend){pend=false;book(sel)}
-  }catch(x){$('#aerr').textContent=x.message}
+  }catch(x){toast(x.message,1)}
   b.disabled=false;return false;
 }
 
@@ -261,39 +273,54 @@ function render(){
   document.title=S.name||'Масажен салон';$('#fn').textContent=S.name||'';
   $('#pk').innerHTML=P.length?P.map(p=>PI[p.id]?`<div class="pm"><img src="${esc(PI[p.id])}" alt="${esc(p.name)}" decoding="async"><button class="btn bkb" onclick="book('${p.id}')">Запази час</button></div>`:`<div class="pk"><h3>${esc(p.name)}</h3><div class="meta"><span class="mu">${p.duration} мин</span><b>${(+p.price).toFixed(2)} €</b></div><button class="btn" onclick="book('${p.id}')">Запази час</button></div>`).join(''):'<p class="mu">Скоро ще добавим масажи.</p>';
   $('#hrs').innerHTML=DAYS.map((d,i)=>{const h=S.hours&&S.hours[i+1];return `<div><span>${d}</span><b>${h?h[0]+' – '+h[1]:'Почивен ден'}</b></div>`}).join('');
-  $('#ct').innerHTML=[['a',S.address],['p',S.phone,S.phone&&'tel:'+S.phone.replace(/\s/g,'')],['e',S.email,S.email&&'mailto:'+S.email],['f',S.facebook,S.facebook],['i',S.instagram,S.instagram]].filter(x=>x[1]).map(x=>`<div class="cr"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${LB[x[0]]}">${IC[x[0]]}</svg>${x[2]?`<a href="${esc(x[2])}">${esc(x[1])}</a>`:`<span>${esc(x[1])}</span>`}</div>`).join('');
+  $('#ct').innerHTML=[['a',S.address],['p',S.phone,S.phone&&'tel:'+S.phone.replace(/\s/g,'')],['e',S.email,S.email&&'mailto:'+S.email],['f',S.facebook,S.facebook],['i',S.instagram,S.instagram]].filter(x=>x[1]).map(x=>`<div class="cr"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${LB[x[0]]}">${IC[x[0]]}</svg>${x[2]?`<a href="${esc(x[2])}">${esc(x[1])}</a>`:`<b>${esc(x[1])}</b>`}</div>`).join('');
 }
 
+const closed=d=>CL.find(c=>c.from<=d&&(!c.to||c.to>=d));
+function stop(c){$('#cM').textContent=c.msg;sh('mC')}
 function book(id){
   sel=id||null;
   if(!me){pend=true;return auth('Влезте или се регистрирайте, за да запазите час.')}
-  if(!P.length)return toast('Все още няма налични масажи');
+  if(!P.length)return toast('Все още няма налични масажи',1);
   menu(false);
+  const c=closed(iso(new Date()));
+  if(c)return stop(c);
   $('#bP').innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.name)} — ${p.duration} мин, ${(+p.price).toFixed(2)} €</option>`).join('');
   if(sel)$('#bP').value=sel;
-  const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),n=new Date();
-  $('#bD').min=iso(n);$('#bD').max=iso(new Date(n.getTime()+90*864e5));$('#bD').value='';
-  tm=null;$('#bS').innerHTML='<p class="mu" style="grid-column:1/-1">Изберете дата</p>';$('#berr').textContent='';
+  BM=iso(new Date()).slice(0,7);BD=DY=tm=null;
   if(PF&&PF.phone&&!$('#bT').value)$('#bT').value=PF.phone;
-  sh('mB');
+  bview();sh('mB');
 }
-async function sl(){
-  tm=null;const d=$('#bD').value,p=$('#bP').value;if(!d)return;
-  $('#bS').innerHTML='<p class="mu" style="grid-column:1/-1">Зареждане…</p>';
+function bview(){
+  if(BD===null){
+    const [y,m]=BM.split('-').map(Number),t=iso(new Date()),mx=iso(new Date(Date.now()+HOR*864e5)),lead=(new Date(y,m-1,1).getDay()+6)%7;
+    const cells=Array.from({length:new Date(y,m,0).getDate()},(_,i)=>{const d=`${BM}-${String(i+1).padStart(2,'0')}`,w=(new Date(y,m-1,i+1).getDay()+6)%7,off=d<t||d>mx||!(S.hours&&S.hours[w+1]);return `<button type="button" class="${closed(d)?'cl':''}" ${off?'disabled':''} onclick="bday('${d}')">${i+1}</button>`});
+    $('#bC').innerHTML=`<div class="ch"><button type="button" ${BM<=t.slice(0,7)?'disabled':''} onclick="BM=addM(BM,-1);bview()" aria-label="Предишен месец">‹</button><b>${MN[m-1]} ${y}</b><button type="button" ${BM>=mx.slice(0,7)?'disabled':''} onclick="BM=addM(BM,1);bview()" aria-label="Следващ месец">›</button></div><div class="cg">${DS.map(d=>`<span>${d}</span>`).join('')}${'<i></i>'.repeat(lead)}${cells.join('')}</div>`;
+    return;
+  }
+  const dur=+P.find(x=>String(x.id)==$('#bP').value).duration,w=(new Date(BD+'T12:00:00').getDay()+6)%7;
+  $('#bC').innerHTML=`<div class="ch"><button type="button" onclick="BD=null;tm=null;bview()" aria-label="Към календара">‹</button><b>${DAYS[w]}, ${fd(BD)}</b><i></i></div>`
+    +(DY?(DY.slots.length?`<div class="sch">${DY.slots.map(s=>s.free?`<button type="button" class="tr ${tm===s.m?'on':''}" onclick="pick(${s.m})"><span>${fm(s.m)} – ${fm(s.m+dur)}</span><b>Свободен</b></button>`:`<div class="tr x"><span>${fm(s.m)} – ${fm(s.m+dur)}</span><b>Зает</b></div>`).join('')}</div>`:'<p class="mu">Няма свободни часове за този ден.</p>'):'<p class="mu">Зареждане…</p>');
+}
+async function bday(d){
+  const c=closed(d);if(c)return stop(c);
+  BD=d;tm=null;DY=null;bview();
   try{
-    const s=await rpc('app_slots',{p_day:d,p_pkg:p});
-    $('#bS').innerHTML=s.length?s.map(m=>`<button type="button" onclick="pick(this,${m})">${fm(m)}</button>`).join(''):'<p class="mu" style="grid-column:1/-1">Няма свободни часове за тази дата.</p>';
-  }catch(e){$('#bS').innerHTML=`<p class="err" style="grid-column:1/-1">${esc(e.message)}</p>`}
+    DY=await rpc('app_day',{p_pkg:$('#bP').value,p_day:d});
+    if(DY.closed){BD=null;bview();return stop({msg:DY.closed})}
+  }catch(x){BD=null;bview();return toast(x.message,1)}
+  bview();
 }
-function pick(b,m){tm=m;document.querySelectorAll('#bS button').forEach(x=>x.classList.toggle('on',x===b))}
+function bsel(){tm=null;if(BD)bday(BD)}
+function pick(m){tm=m;bview()}
 async function send(e){
-  e.preventDefault();$('#berr').textContent='';
-  if(tm===null){$('#berr').textContent='Изберете час.';return false}
+  e.preventDefault();
+  if(tm===null)return toast('Изберете ден и час.',1),false;
   const b=$('#bB');b.disabled=true;
   try{
-    await rpc('app_book',{p_token:me.token,p_pkg:$('#bP').value,p_day:$('#bD').value,p_min:tm,p_phone:$('#bT').value,p_note:$('#bN').value});
+    await rpc('app_book',{p_token:me.token,p_pkg:$('#bP').value,p_day:BD,p_min:tm,p_phone:$('#bT').value,p_note:$('#bN').value});
     hd('mB');$('#bN').value='';toast('Часът е запазен. Очаквайте потвърждение.');prof(1);
-  }catch(x){if(!bad(x)){$('#berr').textContent=x.message;sl()}}
+  }catch(x){if(!bad(x)){toast(x.message,1);bday(BD)}}
   b.disabled=false;return false;
 }
 
@@ -302,24 +329,22 @@ async function my(){
   try{
     const r=await rpc('app_my',{p_token:me.token});
     $('#mL').innerHTML=r.length?r.map(b=>`<div class="bk"><div><b>${esc(b.package_name)}</b><div class="mu">${fd(b.day)}, ${fm(b.start_min)} (${b.duration} мин)</div></div><div class="r"><span class="st ${b.status}">${ST[b.status]}</span>${['pending','confirmed'].includes(b.status)?`<button class="lnk" onclick="cx('${b.id}')">Откажи</button>`:''}</div></div>`).join(''):'<p class="mu">Нямате запазени часове.</p>';
-  }catch(x){hd('mM');if(!bad(x))toast(x.message)}
+  }catch(x){pgs();if(!bad(x))toast(x.message,1)}
 }
 async function cx(id){
   if(!confirm('Да откажем ли този час?'))return;
-  try{await rpc('app_cancel',{p_token:me.token,p_id:id});toast('Часът е отказан');my()}catch(x){if(!bad(x))toast(x.message)}
+  try{await rpc('app_cancel',{p_token:me.token,p_id:id});toast('Часът е отказан');my()}catch(x){if(!bad(x))toast(x.message,1)}
 }
 
-let PF=null;
-const EM=/^[a-z0-9._+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/,RX={e:[/[^a-z0-9@._+-]/g,'Имейлът може да съдържа само малки английски букви, цифри и . _ - + @, без интервали.'],p:[/[^!-~]/g,'Паролата може да съдържа само английски букви, цифри и символи, без интервали.']};
-addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.f;if(!k)return;const v=t.value,n=v.replace(RX[k][0],'');if(n===v)return;const c=t.selectionStart,q=v.slice(0,c).replace(RX[k][0],'').length;t.value=n;t.setSelectionRange(q,q);const er=t.form&&t.form.querySelector('.err');if(er)er.textContent=RX[k][1];t.classList.remove('shk');void t.offsetWidth;t.classList.add('shk')});
 async function loadPF(){try{PF=await rpc('app_profile',{p_token:me.token})}catch(x){bad(x)}}
 function fillPF(){
   if(!PF)return;
+  const t=PF.todo||[];
   $('#pA').innerHTML=PF.avatar?`<img src="${esc(PF.avatar)}" alt="">`:esc(PF.name.trim().charAt(0).toUpperCase());
   $('#pNm').textContent=PF.name;$('#pEm').textContent=PF.email;
-  $('#rF').hidden=!PF.can_review;$('#rN').hidden=!!PF.can_review;
+  $('#rB').innerHTML=t.map(x=>`<option value="${x.id}">${esc(x.name||'Масаж')} — ${fd(x.day)}</option>`).join('');
+  $('#rF').hidden=!t.length;$('#rN').hidden=!!t.length;
 }
-const tg=id=>{const e=$('#'+id);e.hidden=!e.hidden};
 async function prof(l){menu(false);pgs();sh('mM');$('#mL').hidden=!l;my();await loadPF();fillPF()}
 function avt(i){
   const f=i.files[0];i.value='';if(!f)return;
@@ -328,17 +353,16 @@ function avt(i){
     const c=document.createElement('canvas'),s=Math.min(im.width,im.height),n=256;c.width=c.height=n;
     c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,n,n);
     try{await rpc('app_avatar',{p_token:me.token,p_img:c.toDataURL('image/jpeg',.85)});await loadPF();fillPF();toast('Снимката е добавена')}
-    catch(x){if(!bad(x))toast(x.message)}
+    catch(x){if(!bad(x))toast(x.message,1)}
   };
-  im.onerror=()=>toast('Невалидна снимка');im.src=URL.createObjectURL(f);
+  im.onerror=()=>toast('Невалидна снимка',1);im.src=URL.createObjectURL(f);
 }
-let RT=0;
 function star(n){RT=n;document.querySelectorAll('#stR button').forEach((b,i)=>b.classList.toggle('on',i<n))}
 async function rev(e){
-  e.preventDefault();const er=$('#rE');er.textContent='';
-  if(!RT){er.textContent='Изберете оценка от 1 до 5 звезди.';return false}
-  try{await rpc('app_review_add',{p_token:me.token,p_rating:RT,p_comment:$('#rC').value});$('#rC').value='';star(0);toast('Благодарим за отзива!')}
-  catch(x){if(!bad(x))er.textContent=x.message}
+  e.preventDefault();
+  if(!RT)return toast('Изберете оценка от 1 до 5 звезди.',1),false;
+  try{await rpc('app_review_add',{p_token:me.token,p_booking:$('#rB').value,p_rating:RT,p_comment:$('#rC').value});$('#rC').value='';star(0);await loadPF();fillPF();toast('Благодарим за отзива!')}
+  catch(x){if(!bad(x))toast(x.message,1)}
   return false;
 }
 async function revs(){
@@ -346,36 +370,30 @@ async function revs(){
   try{
     const r=await rpc('app_reviews'),st=n=>'★'.repeat(n)+'☆'.repeat(5-n);
     $('#rl').innerHTML=(r.n?`<p><span class="sr">${st(Math.round(r.avg))}</span> <b>${r.avg}</b> <span class="mu">(${r.n})</span></p>`:'')
-      +(r.list.length?r.list.map(x=>`<div class="rv"><div class="rh"><b>${esc(x.name)}</b><span class="sr">${st(x.rating)}</span></div><div class="mu">${fd(x.created_at.slice(0,10))}</div>${x.comment?`<p>${esc(x.comment)}</p>`:''}</div>`).join(''):'<p class="mu">Още няма отзиви.</p>');
-  }catch(x){$('#rl').innerHTML=`<p class="err">${esc(x.message)}</p>`}
+      +(r.list.length?r.list.map(x=>`<div class="rv"><div class="rh"><b>${esc(x.name)}</b><span class="sr">${st(x.rating)}</span></div>${x.package_name?`<div class="mu">Масаж: ${esc(x.package_name)}</div>`:''}<div class="mu">${fd(x.created_at.slice(0,10))}</div>${x.comment?`<p>${esc(x.comment)}</p>`:''}</div>`).join(''):'<p class="mu">Още няма отзиви.</p>');
+  }catch(x){$('#rl').innerHTML='';toast(x.message,1)}
 }
 async function pwd(e){
-  e.preventDefault();const er=$('#pP .err');er.textContent='';
-  if($('#wN').value!==$('#wR').value){er.textContent='Новите пароли не съвпадат.';return false}
+  e.preventDefault();
+  if($('#wN').value!==$('#wR').value)return toast('Новите пароли не съвпадат.',1),false;
   try{await rpc('app_pass',{p_token:me.token,p_old:$('#wO').value,p_new:$('#wN').value});$('#pP').reset();toast('Паролата е сменена')}
-  catch(x){if(!bad(x))er.textContent=x.message}
+  catch(x){if(!bad(x))toast(x.message,1)}
   return false;
 }
 async function dela(e){
-  e.preventDefault();$('#dE').textContent='';
+  e.preventDefault();
   if(!confirm('Профилът ще бъде изтрит завинаги, а предстоящите часове — отказани. Да продължим ли?'))return false;
   try{await rpc('app_delete',{p_token:me.token,p_pass:$('#dP').value});out();toast('Профилът е изтрит')}
-  catch(x){if(!bad(x))$('#dE').textContent=x.message}
+  catch(x){if(!bad(x))toast(x.message,1)}
   return false;
 }
-authUI();if(me)loadPF();
-const IC={a:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',p:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',e:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',f:'<path d="M14 8h2V5h-2.5A3.5 3.5 0 0 0 10 8.5V11H8v3h2v6h3v-6h2.2l.5-3H13V8.7c0-.4.3-.7 1-.7z"/>',i:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/>'},LB={a:'Адрес',p:'Телефон',e:'Имейл',f:'Facebook',i:'Instagram'};
-const LEAF='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19 13 11"/></svg>';
-let LY=null;
-function lk(){
-  const o=!!document.querySelector('#dr.on,.md.on,.pg.on'),b=document.body;
-  if(o&&LY===null){LY=scrollY;b.style.position='fixed';b.style.top=-LY+'px';b.style.left=b.style.right='0'}
-  else if(!o&&LY!==null){const y=LY;LY=null;b.style.position=b.style.top=b.style.left=b.style.right='';scrollTo({top:y,behavior:'instant'})}
-}
-new MutationObserver(lk).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true});
-new MutationObserver(()=>document.querySelectorAll('.err').forEach(e=>{const s=e.textContent.trim();if(s){e.textContent='';toast(s,1)}})).observe(document.body,{childList:true,subtree:true,characterData:true});
 
-Promise.all([rpc('app_public'),rpc('app_order').catch(()=>[]),rpc('app_pkg_imgs').catch(()=>({}))]).then(([d,o,m])=>{PI=m||{};S=d.s||{};P=d.p||[];const k=o.map(String),i=p=>{const n=k.indexOf(String(p.id));return n<0?999:n};P.sort((a,b)=>i(a)-i(b));render()}).catch(e=>toast('Грешка при зареждане: '+e.message));
+authUI();if(me)loadPF();
+Promise.all([rpc('app_public'),rpc('app_order'),rpc('app_pkg_imgs'),rpc('app_rules')]).then(([d,o,m,r])=>{
+  S=d.s||{};P=d.p||[];PI=m||{};CL=r.closures||[];
+  const k=o.map(String),i=p=>{const n=k.indexOf(String(p.id));return n<0?999:n};
+  P.sort((a,b)=>i(a)-i(b));render();
+}).catch(e=>toast('Грешка при зареждане: '+e.message,1));
 rpc('app_hero').then(h=>{if(h){$('#hi').src=h;$('#hi').hidden=false}}).catch(()=>{});
 </script>
 </body>
